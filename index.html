@@ -856,6 +856,100 @@
     }
     @media(prefers-reduced-motion:reduce){body.one-screen-mode *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+    /* ONE-SCREEN-FIT-V2: весь калькулятор и обычная форма без внутренних скроллбаров */
+    @media(min-width:1051px){
+      body.one-screen-mode .content-column{
+        grid-template-rows:minmax(190px,.78fr) minmax(0,1.8fr) minmax(92px,.48fr)!important;
+        grid-template-columns:minmax(320px,.88fr) minmax(560px,1.12fr)!important;
+        gap:7px!important
+      }
+      body.one-screen-mode #calculator .card-head{padding:6px 10px 4px!important}
+      body.one-screen-mode #calculator .card-head h2{font-size:13px!important}
+      body.one-screen-mode #calculator .card-head p{font-size:7px!important}
+      body.one-screen-mode #calculator .card-body{
+        display:grid!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        grid-template-rows:auto auto auto auto minmax(20px,auto)!important;
+        grid-template-areas:"selected selected" "totals totals" "fine term" "note cap" "special actions";
+        align-content:space-between!important;align-items:center!important;
+        gap:4px 7px!important;padding:5px 9px!important;
+        min-height:0!important;overflow:hidden!important
+      }
+      body.one-screen-mode #calculator .card-body>.subtle{display:none!important}
+      body.one-screen-mode #calculator #selectedBox{grid-area:selected!important;min-height:20px!important;max-height:34px!important;overflow:hidden!important;padding:3px 6px!important;font-size:8px!important;line-height:1.2!important}
+      body.one-screen-mode #calculator .totals{grid-area:totals!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+      body.one-screen-mode #calculator .metric{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:3px 7px!important;min-height:25px!important}
+      body.one-screen-mode #calculator .metric .n{font-size:15px!important}
+      body.one-screen-mode #calculator .metric small{font-size:7px!important}
+      body.one-screen-mode #calculator .range-row:nth-of-type(3){grid-area:fine!important}
+      body.one-screen-mode #calculator .range-row:nth-of-type(4){grid-area:term!important}
+      body.one-screen-mode #calculator .range-row{min-width:0!important;padding:3px 6px!important;margin:0!important}
+      body.one-screen-mode #calculator .range-head{font-size:8px!important;margin:0 0 2px!important}
+      body.one-screen-mode #calculator .range-head strong{font-size:12px!important}
+      body.one-screen-mode #calculator .range{height:10px!important;margin:0!important}
+      body.one-screen-mode #calculator .range-scale{font-size:7px!important;line-height:1!important}
+      body.one-screen-mode #calculator .calc-note{grid-area:note!important;font-size:7px!important;line-height:1.15!important;margin:0!important;max-height:30px!important;overflow:hidden!important}
+      body.one-screen-mode #calculator .cap{grid-area:cap!important;font-size:7px!important;line-height:1.15!important;padding:3px 5px!important;margin:0!important;max-height:30px!important;overflow:hidden!important}
+      body.one-screen-mode #calculator .notice{grid-area:special!important;font-size:7px!important;line-height:1.1!important;padding:2px 4px!important;margin:0!important;max-height:26px!important;overflow:hidden!important}
+      body.one-screen-mode #calculator .actions{grid-area:actions!important;display:flex!important;gap:4px!important;margin:0!important;justify-content:flex-end!important}
+      body.one-screen-mode #calculator .actions .btn{min-height:22px!important;padding:3px 7px!important;font-size:7px!important;white-space:nowrap!important}
+      body.one-screen-mode #form .card-head{padding:7px 11px 5px!important}
+      body.one-screen-mode #form .card-head h2{font-size:14px!important}
+      body.one-screen-mode #form .card-head p{font-size:7px!important}
+      body.one-screen-mode #form .card-body{
+        position:relative!important;display:grid!important;
+        grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+        grid-template-rows:auto minmax(0,1fr) auto!important;
+        grid-template-areas:"fields heading" "fields preview" "fields actions";
+        align-items:start!important;align-content:stretch!important;
+        gap:5px 10px!important;padding:7px 10px!important;
+        min-height:0!important;overflow:hidden!important
+      }
+      body.one-screen-mode #form .form-grid{
+        grid-area:fields!important;display:grid!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        grid-auto-rows:min-content!important;align-content:start!important;
+        gap:6px 7px!important;min-width:0!important
+      }
+      body.one-screen-mode #form .form-grid>div{min-width:0!important}
+      body.one-screen-mode #form label{display:block!important;font-size:7px!important;line-height:1.15!important;min-height:15px!important;margin-bottom:2px!important}
+      body.one-screen-mode #form .field{width:100%!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:3px 6px!important;font-size:9px!important}
+      body.one-screen-mode #form .form-grid .span-2{grid-column:span 2!important}
+      body.one-screen-mode #form .template-heading{grid-area:heading!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;margin:0!important;min-width:0!important}
+      body.one-screen-mode #form .template-heading .section-title{font-size:12px!important}
+      body.one-screen-mode #form .template-heading .btn{min-height:23px!important;padding:3px 6px!important;font-size:7px!important;white-space:nowrap!important}
+      body.one-screen-mode #form #preview{grid-area:preview!important;min-height:0!important;height:100%!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:7px 9px!important}
+      body.one-screen-mode #form #preview h3{font-size:9px!important;margin:0 0 3px!important}
+      body.one-screen-mode #form #previewText{font-size:8px!important;line-height:1.2!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+      body.one-screen-mode #form .actions{grid-area:actions!important;display:flex!important;gap:4px!important;flex-wrap:nowrap!important;margin:0!important;justify-content:stretch!important}
+      body.one-screen-mode #form .actions .btn{flex:1 1 0!important;min-width:0!important;min-height:24px!important;padding:3px 5px!important;font-size:7px!important;white-space:nowrap!important}
+      body.one-screen-mode #form .card-body>p.subtle{display:none!important}
+      body.one-screen-mode #form #fineTemplateEditor:not([hidden]){
+        position:absolute!important;z-index:5!important;inset:5px!important;
+        display:block!important;overflow:auto!important;background:#171719!important;
+        border:1px solid var(--line)!important;border-radius:4px!important;padding:10px!important
+      }
+      body.one-screen-mode #cases .card-head{padding:5px 9px 3px!important}
+      body.one-screen-mode #cases .card-head h2{font-size:12px!important}
+      body.one-screen-mode #cases .card-head p{display:none!important}
+      body.one-screen-mode #cases .card-body{padding:4px 8px!important;overflow:hidden!important}
+      body.one-screen-mode #cases .case-toolbar{font-size:7px!important;margin:0 0 3px!important}
+      body.one-screen-mode #cases .case-list{display:flex!important;flex-direction:row!important;gap:5px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
+      body.one-screen-mode #cases .case-card{flex:0 0 220px!important;padding:4px 6px!important}
+      body.one-screen-mode #cases .case-person{font-size:9px!important}
+      body.one-screen-mode #cases .case-details{font-size:7px!important;margin-top:2px!important}
+      body.one-screen-mode #cases .case-actions{margin-top:3px!important;padding-top:2px!important}
+      body.one-screen-mode #cases .case-action{font-size:7px!important;padding:2px 4px!important}
+    }
+    @media(min-width:1051px) and (max-height:760px){
+      body.one-screen-mode .content-column{grid-template-rows:minmax(170px,.72fr) minmax(0,1.8fr) minmax(80px,.42fr)!important}
+      body.one-screen-mode #calculator .card-body{gap:2px 5px!important;padding:3px 7px!important}
+      body.one-screen-mode #form .card-body{gap:3px 7px!important;padding:5px 8px!important}
+      body.one-screen-mode #form .form-grid{gap:4px 6px!important}
+      body.one-screen-mode #form .field{height:24px!important;min-height:24px!important}
+    }
+
+
   </style>
 </head>
 <body>
