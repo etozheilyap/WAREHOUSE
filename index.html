@@ -1,200 +1,2571 @@
 <!doctype html>
+<head>
+    
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114079224', 'ym');
+
+    ym(114079224, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114079224" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+
+</head>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Общий учёт склада и закреплённого оружия">
-  <title>Арсенал — учёт склада</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>ПОМОЩЬ МАЛЮТКАМ ШЕРИФАМ</title>    
+  <meta name="description" content="Оффлайн RP-подсказка: Свод законов, калькулятор наказаний и генератор штрафного бланка.">
+  <style>  
+    :root{
+      --paper:#1b120d; --paper-2:#251913; --paper-3:#2d1f17; --ink:#f0e2d0; --muted:#bfa995; --line:#5b4332;
+      --accent:#d7a86e; --accent-2:#9b6a45; --accent-3:#6f4932; --shadow:rgba(0,0,0,.48); --warn:#c47f57; --ok:#879c72;
+      --serif: Georgia, 'Times New Roman', serif; --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--ink); font-family:var(--serif); background:
+      radial-gradient(circle at 20% 10%, rgba(197,154,98,.09), transparent 35%),
+      radial-gradient(circle at 80% 40%, rgba(255,255,255,.025), transparent 40%),
+      linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) 0 0/24px 24px,
+      var(--paper);
+    }
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(rgba(255,255,255,.18) .6px, transparent .7px);background-size:7px 7px;mix-blend-mode:screen}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    .wrap{max-width:1250px;margin:0 auto;padding:0 22px}
+    .masthead{padding:28px 0 20px;text-align:center;position:relative}
+    .eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+    h1{font-size:clamp(34px,5vw,64px);letter-spacing:.05em;margin:6px 0 2px;text-transform:uppercase;font-weight:700}
+    .tagline{font-family:var(--hand);font-size:18px;color:var(--accent);margin:0}
+    .rule{height:1px;background:var(--line);margin:20px auto 0;max-width:900px;position:relative}
+    .rule:after{content:'✦';position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:var(--paper);padding:0 13px;color:var(--accent)}
+    nav{position:sticky;top:0;z-index:10;background:rgba(27,18,13,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .nav-in{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 0}
+    nav a{text-decoration:none;padding:8px 14px;border:1px solid transparent;border-radius:3px;font-size:14px}
+    nav a:hover{border-color:var(--line);background:rgba(255,255,255,.045)}
+    .grid{display:grid;grid-template-columns:1.35fr .9fr;gap:18px;margin:22px 0 34px}
+    @media(max-width:950px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(37,25,19,.93);border:1px solid var(--line);box-shadow:0 10px 25px var(--shadow);border-radius:3px;position:relative;overflow:hidden}
+    .card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(215,168,110,.4);pointer-events:none}
+    .card-head{padding:20px 22px 12px;border-bottom:1px solid var(--line)}
+    .card-head h2{margin:0;font-size:25px;text-transform:uppercase;letter-spacing:.06em}
+    .card-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    .card-body{padding:18px 22px 22px}
+    .search-row{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:13px}
+    @media(max-width:600px){.search-row{grid-template-columns:1fr}}
+    .control,.field{width:100%;border:1px solid var(--line);background:#21150f;color:var(--ink);padding:11px 12px;border-radius:2px;outline:none}
+    .control:focus,.field:focus{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(139,98,67,.12)}
+    .article-list{display:grid;gap:9px;max-height:560px;overflow:auto;padding-right:3px}
+    .article{border:1px solid rgba(155,106,69,.9);background:#21150f;padding:13px 14px;border-radius:2px;cursor:pointer;transition:.15s}
+    .article:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(53,36,21,.09)}
+    .article.selected{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+    .article-top{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
+    .code{font-weight:700;color:var(--accent);white-space:nowrap}.legal-category{display:inline-block;margin-left:5px;color:var(--ink);font-size:11px;opacity:.9}
+    .badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:3px 6px;color:var(--muted);border-radius:999px}
+    .article-title{margin:7px 0 5px;font-weight:700;font-size:15px;line-height:1.3}
+    .article-text{margin:0;color:#d1bdaa;font-size:13px;line-height:1.45}
+    .article-penalty{margin-top:9px;font-size:12px;font-weight:700;color:var(--ink)}
+    .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line)}
+    .calc{position:sticky;top:62px;align-self:start}
+    .selected-box{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:10px;border:1px dashed var(--line);background:rgba(59,39,28,.72)}
+    .chip{border:1px solid var(--accent-2);color:var(--accent);padding:5px 8px;font-size:12px;background:rgba(197,154,98,.06);cursor:pointer;border-radius:2px}
+    .chip:hover{background:rgba(139,98,67,.13)}
+    .totals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+    .metric{border:1px solid var(--line);padding:13px;background:#2a1c15;text-align:center}
+    .metric .n{display:block;font-size:29px;font-weight:700;color:var(--accent)}
+    .metric small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .cap{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent-2);background:rgba(197,154,98,.08);font-size:12px;line-height:1.45}
+    .notice{margin-top:10px;padding:10px 12px;border-left:3px solid var(--warn);background:rgba(184,112,77,.08);font-size:12px;line-height:1.45;display:none}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+    .btn{border:1px solid var(--accent);background:var(--accent);color:#191612;padding:10px 13px;border-radius:2px;cursor:pointer;font-size:13px}
+    .btn.secondary{background:transparent;color:var(--accent)}
+    .btn:hover{filter:brightness(1.04)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .span-2{grid-column:span 2}
+    @media(max-width:700px){.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}}
+    label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--muted);letter-spacing:.03em}
+    .section-title{font-family:var(--hand);font-size:21px;color:var(--accent);margin:20px 0 9px}
+    textarea.field{min-height:230px;resize:vertical;line-height:1.6}
+    .preview{margin-top:15px;border:1px solid var(--line);background:#22160f;padding:22px;box-shadow:inset 0 0 0 1px rgba(215,168,110,.35)}
+    .preview h3{text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:17px;margin:0 0 16px}
+    .preview-body{white-space:pre-wrap;line-height:1.7;font-family:Georgia,'Times New Roman',serif;font-size:14px}
+    .subtle{color:var(--muted);font-size:12px;line-height:1.5}
+    .footer{padding:20px 0 45px;text-align:center;color:var(--muted);font-size:12px}
+    .footer strong{color:var(--accent)}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .mini{padding:10px;border-top:1px solid var(--line);text-align:center;font-size:12px}.mini b{display:block;font-size:18px;color:var(--accent)}
+    .checkrow{display:flex;gap:8px;align-items:center;font-size:13px;margin:9px 0}.checkrow input{accent-color:var(--accent)}
+    .range-row{margin-top:13px;padding:13px 14px;border:1px solid var(--line);background:#2a1c15;border-radius:2px}
+    .range-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:7px}
+    .range-head strong{color:var(--accent);font-size:19px}
+    .range-head span{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .range{width:100%;margin:2px 0 6px;accent-color:var(--accent);cursor:pointer}
+    .range-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+    .range:disabled{opacity:.45;cursor:not-allowed}
+    .calc-note{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.45}
+    .print-only{display:none}
+    .nav-editor-btn{padding:7px 11px;font-size:12px;margin-left:4px}
+    .modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(10,6,4,.82);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.open{display:flex}
+    .editor-modal{width:min(1180px,100%);max-height:92vh;display:flex;flex-direction:column;background:#24160f;border:1px solid var(--accent-2);box-shadow:0 25px 70px rgba(0,0,0,.65);border-radius:4px;overflow:hidden}
+    .editor-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:#2d1d14}
+    .editor-head h2{margin:0;text-transform:uppercase;letter-spacing:.06em;font-size:21px}
+    .editor-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .editor-list{padding:16px;overflow:auto;display:grid;gap:12px}
+    .law-edit{border:1px solid var(--line);background:#1f130d;padding:14px;position:relative}
+    .law-edit-grid{display:grid;grid-template-columns:120px 1.1fr 1.2fr;gap:10px}
+    .law-edit-grid .wide{grid-column:1/-1}
+    @media(max-width:800px){.law-edit-grid{grid-template-columns:1fr}.law-edit-grid .wide{grid-column:auto}}
+    .editor-actions{display:flex;gap:8px;flex-wrap:wrap;padding:13px 16px;border-top:1px solid var(--line);background:#2a1a12}
+    .editor-actions .spacer{flex:1}
+    .editor-footnote{color:var(--muted);font-size:11px;line-height:1.4;padding:0 16px 12px;background:#2a1a12}
+    .delete-law{background:transparent;color:#d59a7a;border:1px solid #744936;padding:8px 10px;border-radius:2px;cursor:pointer}
+    .delete-law:hover{background:rgba(184,112,77,.08)}
+    .editor-empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line)}
+    @media print{
+      body{background:#fff;color:#000}.wrap,nav,.masthead,.no-print{display:none!important}.print-only{display:block!important}
+      .print-sheet{padding:40px;max-width:800px;margin:0 auto}.print-sheet h1{font-size:28px;text-align:center}.preview{border:none;padding:0;box-shadow:none;background:#fff}
+    }
+  
+    /* HATE-inspired black and red interface */
+    :root{
+      --paper:#050506;--paper-2:#09090a;--paper-3:#101011;
+      --ink:#ededed;--muted:#8c8c8f;--line:#28282b;
+      --accent:#b51f26;--accent-2:#8c171d;--accent-3:#601217;
+      --shadow:rgba(0,0,0,.55);--warn:#c36d54;--ok:#879b76;
+      --serif:Georgia,"Times New Roman",serif;
+      --hand:"Brush Script MT","Segoe Script",cursive;
+    }
+    html{scroll-padding-top:82px}
+    body{min-width:320px;overflow-x:hidden;color:#e8e8e8;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 69% 24%,rgba(80,80,80,.075),transparent 39%),radial-gradient(ellipse at 16% 62%,rgba(55,55,55,.06),transparent 42%),linear-gradient(180deg,#080809 0%,#050506 54%,#080809 100%)}
+    body:before{opacity:.045;background-image:radial-gradient(rgba(255,255,255,.2) .5px,transparent .7px);background-size:5px 5px;mix-blend-mode:screen}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.15),transparent 22%,transparent 80%,rgba(0,0,0,.2))}
+    .wrap{max-width:1380px;padding-left:28px;padding-right:28px}
+    .topbar{position:sticky;top:0;z-index:80;height:62px;background:rgba(4,4,5,.97);backdrop-filter:blur(10px);border:0;border-bottom:1px solid #202023}
+    .topbar-inner{position:relative;height:62px;display:flex;align-items:center;gap:28px}
+    .brand{flex:0 0 auto;color:#f4f4f4;text-decoration:none;font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:43px;line-height:1;letter-spacing:-.08em;padding:0 2px 7px}
+    .brand:hover{color:#fff}
+    .topnav{position:absolute;left:50%;transform:translateX(-50%);z-index:auto;display:flex;align-items:stretch;justify-content:center;gap:23px;flex:0 1 auto;min-width:0;height:100%;padding:0;margin:0;background:transparent;border:0;backdrop-filter:none}
+    .topnav a{position:relative;display:flex;align-items:center;padding:2px 0 0;margin:0;border:0;border-radius:0;background:transparent;text-decoration:none;color:#87878a;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.11em;white-space:nowrap}
+    .topnav a:hover,.topnav a.active{color:#f1f1f1;background:transparent}
+    .topnav a.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#9f1d23}
+    .topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+    .topbar-button{border:1px solid #303034;background:#09090a;color:#c9c9ca;padding:8px 11px;border-radius:18px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+    .topbar-button:hover{border-color:#777;color:#fff}
+    .editor-top-button{border-color:#682126;color:#f0dfe0}
+    .page-layout.wrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;max-width:1380px;padding-top:48px;align-items:start}
+    .sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow:auto;padding:12px 0 28px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+    .sidebar-heading{margin:0 0 12px;color:#68686b;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+    .section-nav{position:static;top:auto;z-index:auto;display:grid;gap:1px;background:transparent;backdrop-filter:none;border:0}
+    .section-nav-item{display:grid;grid-template-columns:19px minmax(0,1fr);gap:4px;align-items:start;width:100%;padding:8px 0;border:0;background:transparent;color:#88888b;text-align:left;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:11px;font-weight:700;line-height:1.25;text-transform:uppercase;cursor:pointer}
+    .section-nav-item:hover,.section-nav-item.active{color:#f1f1f1}
+    .section-nav-item.active .nav-number{color:#c52a31}
+    .nav-number{color:#666;letter-spacing:.02em}
+    .sidebar-divider{height:1px;background:#252528;margin:17px 0 12px}
+    .sidebar-shortcut{display:block;padding:8px 0;color:#858589;text-decoration:none;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.03em}
+    .sidebar-shortcut:hover{color:#fff}
+    .sidebar-note{margin-top:25px;color:#55555a;font-size:9px;line-height:1.7;letter-spacing:.1em}
+    .content-column{min-width:0;padding:0 0 58px}
+    .law-page{margin:0 0 44px;padding:0;scroll-margin-top:82px}
+    .page-heading{display:flex;align-items:flex-start;gap:10px}
+    .page-heading-main{flex:0 1 auto;width:max-content;max-width:calc(100% - 110px);min-width:0;padding-top:17px}
+    .page-title{position:relative;width:max-content;max-width:100%;margin:0 0 1px;color:#a91c22;font-family:"Bodoni MT",Didot,"Times New Roman",serif;font-size:clamp(49px,5.4vw,76px);font-weight:400;line-height:1.04;letter-spacing:.015em;text-transform:uppercase}
+    .hate-logo{display:block;flex:0 0 100px;width:100px;height:60px;object-fit:contain;object-position:center;margin-top:-17px}
+    @media(max-width:760px){
+      .page-heading{gap:8px}
+      .page-heading-main{max-width:calc(100% - 84px);padding-top:9px}
+      .hate-logo{flex-basis:76px;width:76px;height:54px;margin-top:0}
+      .page-title{font-size:clamp(36px,8vw,54px)}
+    }
+    .page-meta{margin:7px 0 20px;color:#88888b;font-size:13px}
+    .law-page .search-row{display:block;margin:0 0 12px}
+    .search-wrap{position:relative}
+    .search-symbol{position:absolute;left:15px;top:8px;color:#8a8a8d;font-size:25px;line-height:1;transform:rotate(-25deg);pointer-events:none}
+    #lawSearch{width:100%;height:44px;padding:10px 14px 10px 40px;border:1px solid #333337;border-radius:3px;background:#09090a;color:#e5e5e5;font-family:Arial,Helvetica,sans-serif;font-size:14px;box-shadow:none}
+    #lawSearch::placeholder{color:#69696d}
+    #lawSearch:focus{border-color:#666;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+    #categoryFilter{display:none!important}
+    .law-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:9px 0 13px}
+    .law-stats{display:flex;gap:18px;color:#747478;font-size:10px;letter-spacing:.08em}
+    .law-stats b{color:#c9c9cb;margin-left:4px}
+    .toolbar-actions{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap}
+    .text-action{padding:2px 0;border:0;border-bottom:1px solid #858589;background:transparent;color:#c4c4c6;font-size:11px;cursor:pointer}
+    .text-action:hover{color:#fff;border-color:#fff}
+    .category-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 14px;margin:15px 0 13px;padding:13px 15px;border:1px solid #252528;background:rgba(11,11,12,.92);color:#c0c0c2;font-size:12px;line-height:1.4}
+    .category-legend .legend-label{grid-column:1/-1;color:#858589;font-size:9px;font-weight:700;letter-spacing:.13em}
+    .legend-code{display:inline-block;margin-right:6px;color:#f1f1f1;font-family:Georgia,serif;font-size:13px}
+    .legend-code.admin{color:#c3c3c5}.legend-code.misdemeanor{color:#d2ab62}.legend-code.felony{color:#c84a50}
+    .article-list{display:grid;gap:8px;max-height:none;overflow:visible;padding:0}
+    .law-group{border:1px solid #28282c;background:rgba(10,10,11,.94);scroll-margin-top:80px}
+    .law-group-head{display:flex;align-items:center;gap:12px;width:100%;min-height:51px;padding:13px 15px;border:0;background:transparent;color:#dedee0;text-align:left;cursor:pointer;font-family:"Arial Narrow",Impact,Arial,sans-serif}
+    .law-group-head:hover{background:rgba(255,255,255,.025)}
+    .group-number{color:#77777c;font-family:Georgia,serif;font-size:14px}
+    .group-title{font-size:16px;font-weight:700;letter-spacing:.015em;text-transform:uppercase}
+    .group-count{color:#79797d;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:400;margin-left:1px;text-transform:none}
+    .group-toggle{position:relative;margin-left:auto;width:16px;height:18px;color:#a4a4a7;font-family:Arial,sans-serif;font-size:18px;font-weight:300}
+    .group-toggle i{position:absolute;left:50%;top:50%;font-style:normal;line-height:1;transform:translate(-50%,-50%) rotate(0);opacity:1;transition:opacity .2s ease,transform .34s cubic-bezier(.22,.61,.36,1)}
+    .law-group.open .tg-plus{opacity:0;transform:translate(-50%,-50%) rotate(90deg)}
+    .law-group.open .tg-minus{opacity:1;transform:translate(-50%,-50%) rotate(180deg)}
+    .tg-minus{opacity:0;transform:translate(-50%,-50%) rotate(-90deg)}
+    .law-group-body{display:grid;grid-template-rows:0fr;padding:0;border-top-width:0;overflow:hidden;transition:grid-template-rows .34s cubic-bezier(.22,.61,.36,1),padding .34s ease,border-top-width .34s ease}
+    .law-group-body>.law-inner{min-height:0;display:grid;gap:7px}
+    .law-group.open .law-group-body{grid-template-rows:1fr;padding:8px;border-top-width:1px}
+    .article{position:relative;padding:12px 13px;border:1px solid #242428;border-radius:0;background:#09090a;transition:border-color .15s,background .15s;box-shadow:none}
+    .article:hover{transform:none;border-color:#55555a;background:#0d0d0e;box-shadow:none}
+    .article-top{align-items:center}
+    .code{color:#e0e0e1;font-family:Georgia,"Times New Roman",serif;font-size:14px}
+    .legal-category{color:#b0b0b2;font-size:11px}
+    .badge{border:1px solid #343438;border-radius:0;color:#8d8d91;font-size:9px}
+    .article-title{margin:6px 0 4px;color:#e1e1e2;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:14px;line-height:1.35}
+    .article-text{color:#aaaab0;font-size:12px;line-height:1.5}
+    .article-penalty{margin-top:7px;color:#dedee0;font-size:11px}
+    .copy-law-btn{flex:0 0 auto;margin-left:0;padding:5px 8px;border:1px solid #46464b;background:#101012;color:#a9a9ad;border-radius:2px;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:.035em;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .copy-law-btn:hover{border-color:#8c292f;background:#190c0e;color:#fff}
+    .copy-law-btn:focus-visible{outline:1px solid #b51f26;outline-offset:2px}
+    .copy-law-btn.copied{border-color:#496247;color:#b6d5ad}
+    .favorite-btn{flex:0 0 auto;margin-left:auto;width:25px;height:25px;padding:0;border:1px solid #3a3a3e;background:#101012;color:#77777d;font-size:17px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+    .favorite-btn:hover{border-color:#865d32;color:#d8ad70}
+    .favorite-btn.active{border-color:#76542e;background:rgba(180,128,59,.1);color:#e0b46e}
+    .favorite-btn:focus-visible,.case-action:focus-visible{outline:1px solid #b51f26;outline-offset:2px}
+    .favorites-nav-item{margin-bottom:7px;border-bottom:1px solid #242428;padding-bottom:12px}
+    .case-list{display:grid;gap:10px}
+    .case-card{border:1px solid #2b2b30;background:#0a0a0b;padding:15px}
+    .case-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .case-person{color:#ededee;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:.025em}
+    .case-date{color:#77777d;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+    .case-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:12px;color:#b8b8bc;font-size:12px;line-height:1.5}
+    .case-details strong{color:#85858b;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+    .case-penalty{color:#e0e0e2;font-weight:700}
+    .case-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid #252529}
+    .case-action{padding:6px 9px;border:1px solid #414146;background:transparent;color:#bcbcc0;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+    .case-action:hover{border-color:#8c292f;color:#fff}
+    .case-action.delete:hover{border-color:#9e454a;color:#e6a2a5}
+    .case-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:#85858a;font-size:10px;letter-spacing:.07em}
+    .case-empty{padding:25px;border:1px dashed #38383c;color:#929297;text-align:center;font-size:13px;line-height:1.6}
+    @media(max-width:560px){.case-details{grid-template-columns:1fr}.favorite-btn{margin-left:auto}}
+    .empty{padding:23px;border:1px dashed #38383c;color:#929297;text-align:center}
+    .card{position:relative;overflow:hidden;border:1px solid #29292d;border-radius:0;background:rgba(9,9,10,.96);box-shadow:none}
+    .card:after{display:none}
+    .card-head{padding:17px 19px 12px;border-bottom:1px solid #28282c}
+    .card-head h2{color:#e4e4e5;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:.035em}
+    .card-head p{color:#909095;font-size:12px}
+    .card-body{padding:17px 19px 20px}
+    .feature-card{margin:0 0 25px;scroll-margin-top:82px}
+    .calc{position:static;top:auto;align-self:auto}
+    .control,.field{border:1px solid #343438;border-radius:2px;background:#09090b;color:#e7e7e8;padding:11px 12px}
+    .control:focus,.field:focus{border-color:#76767b;box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+    label{color:#929297;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .selected-box{border:1px dashed #39393e;background:#09090a}
+    .chip{border:1px solid #6e2227;border-radius:0;background:rgba(150,27,33,.12);color:#e2c4c6}
+    .chip:hover{background:rgba(150,27,33,.24)}
+    .totals{gap:10px}
+    .metric{border:1px solid #29292d;background:#0d0d0e}
+    .metric .n{color:#d0d0d2;font-family:Georgia,serif}
+    .metric small{color:#929297}
+    .range-row{border:1px solid #2e2e32;border-radius:0;background:#0c0c0d}
+    .range-head strong{color:#d8d8da}
+    .range-head span,.range-scale,.calc-note,.subtle{color:#929297}
+    .range{accent-color:#a91e25}
+    .cap{border-left-color:#8e242a;background:rgba(157,30,37,.09);color:#bdbdc0}
+    .notice{border-left-color:#aa5a4d;background:rgba(170,90,77,.08);color:#c5a8a4}
+    .btn{border:1px solid #9b1f26;border-radius:2px;background:#9e1c23;color:#fff;padding:10px 14px;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .btn:hover{filter:brightness(1.15)}
+    .btn.secondary{border-color:#444449;background:transparent;color:#c8c8ca}
+    .form-grid{gap:13px}
+    .section-title{font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c5c5c7}
+    .preview{border:1px solid #303034;background:#09090a;box-shadow:none;padding:21px}
+    .preview h3{color:#ddd;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:16px}
+    .preview-body{color:#ddd;font-family:Georgia,"Times New Roman",serif}
+    .footer{padding:19px 0 34px;border-top:1px solid #1e1e21;color:#67676b}
+    .footer strong{color:#a52a30}
+    .modal-backdrop{background:rgba(0,0,0,.86)}
+    .editor-modal{border:1px solid #515156;border-radius:0;background:#09090a}
+    .editor-head,.editor-actions{border-color:#29292d;background:#101011}
+    .editor-head h2{color:#ededed;font-family:"Arial Narrow",Impact,Arial,sans-serif}
+    .editor-head p,.editor-footnote{color:#88888d}
+    .law-edit{border:1px solid #303034;background:#0c0c0d}
+    .delete-law{border-color:#6f3034;border-radius:0;color:#d48b8f}
+    .editor-empty{border-color:#39393e;color:#96969b}
+    #form{scroll-margin-top:82px}
+    #snowCanvas{position:fixed;inset:0;z-index:999;width:100%;height:100%;display:none;pointer-events:none}
+    body.snow-active #snowCanvas{display:block}
+    .snow-dusted{position:relative}
+    body.snow-active .snow-dusted:after{content:"";position:absolute;z-index:5;pointer-events:none;top:-3px;left:7%;width:86%;height:6px;border-radius:60% 45% 50% 35%;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(235,242,248,.72) 55%,rgba(210,220,230,.12));box-shadow:0 1px 4px rgba(255,255,255,.3);opacity:.9}
+    body.snow-blowing .snow-dusted:after{opacity:0;transform:translateX(40px);transition:opacity .35s,transform .55s}
+    @media(max-width:1000px){
+      .topbar-inner{gap:16px}.topnav{gap:14px}.topnav a{font-size:10px}
+      .page-layout.wrap{grid-template-columns:155px minmax(0,1fr);gap:22px}
+      .toolbar-actions{gap:10px}
+    }
+    @media(max-width:760px){
+      .wrap{padding-left:17px;padding-right:17px}
+      .topbar{height:auto;min-height:58px}
+      .topbar-inner{min-height:58px;height:auto;flex-wrap:wrap;gap:8px 15px;padding-top:7px;padding-bottom:7px}
+      .brand{font-size:36px}
+      .topnav{position:static;left:auto;transform:none;order:3;flex:0 0 100%;flex-basis:100%;height:31px;gap:20px;margin:0 auto;overflow-x:auto}
+      .topnav a{font-size:10px;padding:4px 0}
+      .topbar-actions{margin-left:auto}
+      .topbar-button{font-size:9px;padding:7px 9px}
+      .page-layout.wrap{display:block;padding-top:25px}
+      .sidebar{position:static;max-height:none;margin:0 0 22px;padding:0 0 12px;border-bottom:1px solid #242428}
+      .sidebar-heading{margin-bottom:8px}
+      .section-nav{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+      .section-nav-item{display:block;flex:0 0 auto;width:auto;max-width:210px;padding:7px 9px;border:1px solid #29292d;font-size:10px}
+      .nav-number{margin-right:5px}
+      .sidebar-divider,.sidebar-shortcut,.sidebar-note{display:none}
+      .page-title{font-size:clamp(41px,11vw,60px)}
+      .law-toolbar{align-items:flex-start}
+      .toolbar-actions{justify-content:flex-start}
+      .category-legend{grid-template-columns:1fr;gap:6px}
+      .category-legend .legend-label{grid-column:auto}
+      .group-title{font-size:14px}
+    }
+    @media(max-width:480px){
+      .law-stats{width:100%}.toolbar-actions{gap:12px}
+      .group-count{font-size:9px}
+      .law-group-head{gap:8px;padding:12px 10px}
+      .law-group-body{padding:6px}
+      .card-head,.card-body{padding-left:13px;padding-right:13px}
+      .form-grid{grid-template-columns:1fr}
+      .span-2{grid-column:auto}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article,.snow-dusted:after{transition:none!important}}
+    @media print{
+      body{background:#fff!important;color:#000!important}
+      .page-layout,.topbar,.footer,.no-print{display:none!important}
+      .print-only{display:block!important}
+      .print-sheet{padding:40px;max-width:800px;margin:0 auto}
+      .preview{border:0!important;padding:0!important;box-shadow:none!important;background:#fff!important}
+      .preview-body{color:#000!important}
+      .parallax-bg{display:none!important}
+    }
+
+    /* ===== АНИМАЦИИ И ПАРАЛЛАКС-ФОН ===== */
+    .parallax-bg{position:fixed;inset:-12vh -12vw;z-index:-2;pointer-events:none;overflow:hidden;will-change:transform}
+    .parallax-layer{position:absolute;inset:0;will-change:transform}
+    .pl-glow-a{background:radial-gradient(ellipse 46% 52% at 30% 22%,rgba(165,28,34,.17),transparent 62%)}
+    .pl-glow-b{background:radial-gradient(ellipse 42% 48% at 76% 68%,rgba(120,20,26,.15),transparent 60%)}
+    .pl-glow-c{background:radial-gradient(ellipse 60% 40% at 55% 4%,rgba(255,255,255,.035),transparent 55%)}
+    .pl-grid{background-image:linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 42%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 75% 65% at 50% 42%,#000 25%,transparent 78%)}
+    .pl-noise{opacity:.05;background-image:radial-gradient(rgba(255,255,255,.5) .5px,transparent .6px);background-size:3px 3px}
+    .pl-vignette{background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.5))}
+    .pl-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:orbFloat 16s ease-in-out infinite alternate}
+    .pl-orb.o1{width:5px;height:5px;left:12%;top:30%;background:rgba(181,31,38,.55)}
+    .pl-orb.o2{width:3px;height:3px;left:82%;top:20%;background:rgba(255,255,255,.28);animation-duration:21s;animation-delay:-6s}
+    .pl-orb.o3{width:6px;height:6px;left:68%;top:74%;background:rgba(181,31,38,.4);animation-duration:25s;animation-delay:-12s}
+    .pl-orb.o4{width:4px;height:4px;left:34%;top:82%;background:rgba(255,255,255,.2);animation-duration:19s;animation-delay:-3s}
+    @keyframes orbFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(26px,-34px,0)}}
+
+    /* появление секций при прокрутке */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* карточки и группы статей */
+    .card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.5);border-color:#3a3a3f}
+    .law-group{transition:border-color .25s ease,box-shadow .25s ease}
+    .law-group:hover{border-color:#3a3a3f;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+    .law-group-head .group-toggle{transition:transform .25s ease,color .2s ease}
+    .law-group.open .group-toggle{transform:rotate(180deg);color:#c52a31}
+    .law-group-head:focus-visible,.section-nav-item:focus-visible,.text-action:focus-visible,.btn:focus-visible,.topbar-button:focus-visible,.chip:focus-visible,.delete-law:focus-visible{outline:1px solid #b51f26;outline-offset:2px}
+
+    /* кнопки */
+    .btn,.topbar-button,.text-action,.delete-law{position:relative;transition:transform .16s ease,filter .16s ease,background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+    .btn:hover,.topbar-button:hover,.delete-law:hover{transform:translateY(-1px)}
+    .btn:active,.topbar-button:active,.text-action:active,.delete-law:active,.chip:active{transform:translateY(1px) scale(.985)}
+    .btn::after,.topbar-button::after,.delete-law::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),rgba(255,255,255,.28),transparent 62%);opacity:0;transform:scale(.5);pointer-events:none}
+    .btn.rippling::after,.topbar-button.rippling::after,.delete-law.rippling::after{animation:ripple .55s ease-out}
+    @keyframes ripple{0%{opacity:.85;transform:scale(.25)}100%{opacity:0;transform:scale(2.4)}}
+    .text-action{position:relative;transition:color .2s ease,border-color .2s ease}
+    .text-action:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+    .text-action:hover:after{transform:scaleX(1)}
+
+    /* статьи */
+    .article{cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+    .article:hover{transform:translateY(-2px);border-color:#55555a;background:#0d0d0e;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+    .article:active{transform:scale(.995)}
+    .article.selected{border-color:#7e252a;background:#100a0b;box-shadow:inset 3px 0 0 #a51e25}
+    .article.selected:hover{border-color:#a51e25;background:#160d0f;box-shadow:inset 3px 0 0 #a51e25,0 6px 18px rgba(0,0,0,.4)}
+    .article.just-toggled{animation:selectGlow .7s ease-out}
+    @keyframes selectGlow{0%{box-shadow:inset 3px 0 0 #a51e25,0 0 0 0 rgba(181,31,38,.35)}45%{box-shadow:inset 3px 0 0 #a51e25,0 0 0 5px rgba(181,31,38,.12)}100%{box-shadow:inset 3px 0 0 #a51e25,0 0 0 0 rgba(181,31,38,0)}}
+
+    /* чипы выбранных статей */
+    .chip{transition:transform .15s ease,background .15s ease,border-color .15s ease}
+    .chip:hover{transform:translateY(-1px);border-color:#a51e25}
+    .chip.pop{animation:chipPop .32s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes chipPop{0%{opacity:0;transform:scale(.6) translateY(6px)}100%{opacity:1;transform:none}}
+
+    /* метрики калькулятора */
+    .metric{transition:border-color .25s ease,background .25s ease}
+    .metric:hover{border-color:#3a3a3f}
+    .metric .n.tick{animation:numTick .4s ease}
+    @keyframes numTick{0%{transform:translateY(7px);opacity:.25;color:#e05a60}100%{transform:none;opacity:1}}
+
+    /* модальное окно редактора */
+    .modal-backdrop{opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+    .modal-backdrop.open{opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s}
+    .editor-modal{transform:translateY(28px) scale(.965);opacity:0;transition:transform .34s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
+    .modal-backdrop.open .editor-modal{transform:none;opacity:1}
+
+    /* навигация */
+    .topnav a,.sidebar-shortcut{transition:color .2s ease}
+    .topnav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#9f1d23;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+    .topnav a:hover:after{transform:scaleX(1)}
+    .topnav a.active:after{transform:scaleX(1);animation:underlineIn .3s ease}
+    @keyframes underlineIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .section-nav-item{transition:color .2s ease,transform .2s ease}
+    .section-nav-item:hover{transform:translateX(3px)}
+    .brand{transition:color .25s ease,text-shadow .25s ease}
+    .brand:hover{text-shadow:0 0 22px rgba(181,31,38,.55)}
+
+    /* заголовки и поиск */
+    .page-title{animation:titleGlow 7s ease-in-out infinite alternate}
+    @keyframes titleGlow{from{text-shadow:0 0 0 rgba(181,31,38,0)}to{text-shadow:0 0 34px rgba(181,31,38,.28)}}
+    .search-wrap .search-symbol{transition:transform .3s ease,color .3s ease}
+    .search-wrap:focus-within .search-symbol{transform:rotate(0deg) scale(1.12);color:#c52a31}
+    #lawSearch{transition:border-color .25s ease,box-shadow .25s ease}
+    .control,.field{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+
+    /* плавающие подсказки */
+    .toast{position:fixed;left:50%;bottom:26px;z-index:200;transform:translate(-50%,16px);background:#141416;border:1px solid #515156;color:#ededed;font-size:13px;padding:11px 18px;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .shake{animation:shake .4s ease}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+      html{scroll-behavior:auto}
+      .reveal{opacity:1!important;transform:none!important}
+      .parallax-bg{display:none}
+    }
+
+
+
+    /* ===== НЕБОЛЬШОЕ НЕМОДАЛЬНОЕ ОКНО ДЕВЛОГА ===== */
+    .devlog-widget{position:fixed;right:22px;bottom:18px;z-index:85;width:min(340px,calc(100vw - 28px));pointer-events:none}
+    .devlog-panel{display:flex;flex-direction:column;max-height:min(430px,calc(100vh - 36px));overflow:hidden;border:1px solid #3a3a40;background:rgba(9,9,11,.97);box-shadow:0 16px 42px rgba(0,0,0,.62);pointer-events:auto;backdrop-filter:blur(10px)}
+    .devlog-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-bottom:1px solid #29292e;background:linear-gradient(110deg,rgba(126,22,29,.22),rgba(12,12,14,.95) 60%)}
+    .devlog-heading{min-width:0}
+    .devlog-kicker{display:block;margin-bottom:3px;color:#85858a;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:8px;font-weight:700;letter-spacing:.16em}
+    .devlog-header h2{margin:0;color:#ededee;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    .devlog-toggle{flex:0 0 27px;width:27px;height:27px;border:1px solid #45454b;background:#101013;color:#d1d1d3;font-size:19px;line-height:1;cursor:pointer}
+    .devlog-toggle:hover{border-color:#9b292f;color:#fff}
+    .devlog-toggle:focus-visible{outline:1px solid #b51f26;outline-offset:2px}
+    .devlog-content{overflow-y:auto;padding:12px 14px 14px;scrollbar-width:thin;scrollbar-color:#414147 transparent}
+    .devlog-panel.collapsed .devlog-content{display:none}
+    .devlog-day + .devlog-day{margin-top:14px;padding-top:12px;border-top:1px solid #29292e}
+    .devlog-date{margin:0 0 9px;color:#b32a31;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.11em}
+    .devlog-entry{padding:0 0 10px 10px;border-left:2px solid #672126}
+    .devlog-entry + .devlog-entry{margin-top:9px}
+    .devlog-entry:last-child{padding-bottom:0}
+    .devlog-entry h3{margin:0 0 4px;color:#e4e4e6;font-size:12px;font-weight:700;line-height:1.35}
+    .devlog-entry p{margin:0;color:#a6a6ab;font-size:11px;line-height:1.5}
+    .devlog-empty{color:#8e8e94;font-size:11px;line-height:1.5}
+    @media(max-width:600px){
+      .devlog-widget{right:12px;bottom:12px;width:min(320px,calc(100vw - 24px))}
+      .devlog-panel{max-height:min(380px,calc(100vh - 24px))}
+      .devlog-header{padding:10px 12px}
+      .devlog-content{padding:10px 12px 12px}
+    }
+    @media print{.devlog-widget{display:none!important}}
+
+    /* ===== КОМПАКТНЫЙ РЕЖИМ СПИСКА ЗАКОНОВ ===== */
+    .article-list.compact .law-group.open .law-group-body{padding:4px;border-top-width:1px}
+    .article-list.compact .law-group-body>.law-inner{gap:0}
+    .article-list.compact .article{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) 25px auto;
+      align-items:center;
+      gap:8px;
+      min-height:37px;
+      padding:5px 9px;
+      border-left:0;
+      border-right:0;
+      border-top:0;
+    }
+    .article-list.compact .article + .article{border-top:1px solid #202024}
+    .article-list.compact .article-top{display:contents}
+    .article-list.compact .code{grid-column:1;grid-row:1;font-size:12px}
+    .article-list.compact .badge,
+    .article-list.compact .article-text,
+    .article-list.compact .article-penalty,
+    .article-list.compact .article>.subtle{display:none!important}
+    .article-list.compact .article-title{
+      grid-column:2;grid-row:1;min-width:0;margin:0;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      font-size:12px;line-height:1.25;
+    }
+    .article-list.compact .favorite-btn{grid-column:3;grid-row:1;margin:0;width:23px;height:23px;font-size:15px}
+    .article-list.compact .copy-law-btn{grid-column:4;grid-row:1;padding:4px 6px;font-size:8px}
+    .article-list.compact .article:hover{transform:none}
+    @media(max-width:480px){
+      .article-list.compact .article{grid-template-columns:auto minmax(0,1fr) 23px auto;gap:5px;padding:5px 6px}
+      .article-list.compact .article-title{font-size:11px}
+      .article-list.compact .copy-law-btn{padding:4px 5px;font-size:8px}
+    }
+
+    /* ===== ПОЛЬЗОВАТЕЛЬСКИЙ ШАБЛОН ШТРАФНОГО БЛАНКА ===== */
+    .template-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+    .template-heading .section-title{margin:0}
+    .template-heading .btn{flex:0 0 auto}
+    .fine-template-editor{margin-top:12px;padding:15px;border:1px solid #303034;background:#0b0b0c}
+    .fine-template-editor[hidden]{display:none!important}
+    .fine-template-intro{margin:0 0 13px;color:#a0a0a5;font-size:12px;line-height:1.55}
+    .fine-template-input{display:block;width:100%;min-height:230px;margin-top:6px;resize:vertical;font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.6;white-space:pre}
+    .fine-template-help{margin-top:13px;color:#939399;font-size:11px;line-height:1.55}
+    .fine-template-help>strong{display:block;margin-bottom:8px;color:#d0d0d2;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .fine-template-tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+    .fine-template-tokens span{min-width:0}
+    .fine-template-tokens code{display:inline-block;margin-right:5px;padding:2px 5px;border:1px solid #3b3032;background:#151011;color:#e1b5b8;font-size:10px}
+    .fine-template-help p{margin:10px 0 0}
+    .fine-template-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #29292e}
+    #fineTemplateStatus{color:#8dba8d;font-size:11px}
+    @media(max-width:600px){
+      .template-heading{align-items:flex-start;flex-direction:column}
+      .fine-template-editor{padding:11px}
+      .fine-template-tokens{grid-template-columns:1fr}
+      .fine-template-input{font-size:11px}
+    }
+
+
+    /* ===== ПОШАГОВОЕ БЫСТРОЕ ЗАПОЛНЕНИЕ ШТРАФНОГО БЛАНКА ===== */
+    .quick-fill-top-button{border-color:#7e252a;color:#f0dfe0;background:linear-gradient(110deg,rgba(142,24,31,.25),#09090a)}
+    .quick-fill-backdrop{z-index:130}
+    .quick-fill-dialog{width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #55555b;background:#080809;box-shadow:0 25px 80px rgba(0,0,0,.75);transform:translateY(22px) scale(.98);opacity:0;transition:transform .3s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
+    .quick-fill-backdrop.open .quick-fill-dialog{transform:none;opacity:1}
+    .quick-fill-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 23px 16px;border-bottom:1px solid #27272b;background:linear-gradient(110deg,rgba(128,23,30,.18),rgba(10,10,12,.97) 58%)}
+    .quick-fill-kicker{display:block;margin-bottom:5px;color:#85858b;font-size:9px;font-weight:700;letter-spacing:.16em}
+    .quick-fill-head h2{margin:0;color:#ededee;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:25px;letter-spacing:.06em;text-transform:uppercase}
+    .quick-fill-head p{margin:6px 0 0;color:#8e8e94;font-size:12px;line-height:1.5}
+    .quick-fill-close{flex:0 0 32px;width:32px;height:32px;border:1px solid #3b3b40;background:#101012;color:#d5d5d7;font-size:24px;line-height:1;cursor:pointer}
+    .quick-fill-close:hover{border-color:#a32a31;color:#fff}
+    .quick-fill-progress-area{display:flex;align-items:center;gap:19px;padding:14px 23px;border-bottom:1px solid #242428;background:#0b0b0c}
+    .quick-fill-progress-ring{--qf-progress:25%;position:relative;flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b51f26 var(--qf-progress),#29292e 0);transition:background .25s ease}
+    .quick-fill-progress-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0b0b0c}
+    .quick-fill-progress-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px}
+    .quick-fill-progress-core strong{color:#f0f0f1;font-family:Georgia,serif;font-size:17px}
+    .quick-fill-progress-core span{color:#77777d;font-size:6px;font-weight:700;letter-spacing:.09em}
+    .quick-fill-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:1}
+    .quick-fill-step{display:flex;align-items:center;gap:8px;min-width:0;color:#68686e;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .quick-fill-step b{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border:1px solid #333338;color:#76767c;font-size:9px}
+    .quick-fill-step.active{color:#ededee}
+    .quick-fill-step.active b{border-color:#a52a31;background:rgba(165,42,49,.15);color:#e9a1a5}
+    .quick-fill-step.done{color:#b7b7bb}
+    .quick-fill-step.done b{border-color:#5b6d55;color:#a8c49c}
+    .quick-fill-body{min-height:250px;overflow:auto;padding:21px 23px 24px;scrollbar-width:thin;scrollbar-color:#414147 transparent}
+    .quick-fill-step-title{margin:0 0 6px;color:#ededee;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+    .quick-fill-step-description{margin:0 0 17px;color:#929298;font-size:12px;line-height:1.5}
+    .qf-search{width:100%;height:42px;margin:0 0 13px;padding:10px 12px;border:1px solid #34343a;background:#0c0c0e;color:#eee;outline:none}
+    .qf-search:focus,.qf-field:focus{border-color:#8b5559;box-shadow:0 0 0 2px rgba(181,31,38,.12)}
+    .qf-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .qf-category-card{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;padding:13px 14px;border:1px solid #303035;background:#0b0b0c;color:#dfdfe1;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+    .qf-category-card:hover{border-color:#7d3035;background:#110b0c;transform:translateY(-1px)}
+    .qf-category-card strong{display:block;font-size:13px;line-height:1.35}
+    .qf-category-card small{display:block;margin-top:4px;color:#7d7d84;font-size:10px}
+    .qf-category-count{flex:0 0 auto;color:#9e9ea4;font-family:Georgia,serif;font-size:16px}
+    .qf-law-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .qf-back-categories{border:0;border-bottom:1px solid #55555b;background:transparent;color:#bdbdc1;padding:3px 0;font-size:11px;cursor:pointer}
+    .qf-back-categories:hover{color:#fff;border-color:#a72b32}
+    .qf-current-category{color:#929298;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .qf-law-list{display:grid;gap:7px;max-height:315px;overflow:auto;padding-right:4px}
+    .qf-law-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 13px;border:1px solid #2b2b30;background:#0a0a0b}
+    .qf-law-card.selected{border-color:#79272d;background:rgba(122,31,38,.12);box-shadow:inset 3px 0 0 #9e1e25}
+    .qf-law-code{color:#dedee1;font-family:Georgia,serif;font-size:13px}
+    .qf-law-title{margin-top:4px;color:#e5e5e7;font-family:"Arial Narrow",Impact,Arial,sans-serif;font-size:13px;font-weight:700;line-height:1.35}
+    .qf-law-description{margin-top:4px;color:#909096;font-size:11px;line-height:1.45}
+    .qf-law-penalty{margin-top:5px;color:#bcbcc0;font-size:10px}
+    .qf-select-law{min-width:84px;padding:8px 9px;border:1px solid #46464b;background:#101012;color:#cfcfd2;font-size:10px;font-weight:700;cursor:pointer}
+    .qf-law-card.selected .qf-select-law{border-color:#8e3036;background:#57191e;color:#fff}
+    .qf-selected-panel{margin-top:15px;padding:12px 13px;border:1px dashed #3a3a40;background:#0a0a0b}
+    .qf-selected-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;color:#bcbcc1;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .qf-selected-list{display:flex;flex-wrap:wrap;gap:6px}
+    .qf-selected-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid #64242a;background:#160d0f;color:#e3c7c9;font-size:10px}
+    .qf-selected-chip button{border:0;background:transparent;color:#c48a8e;font-size:14px;line-height:1;cursor:pointer}
+    .qf-empty{padding:20px;border:1px dashed #38383d;color:#929298;text-align:center;font-size:12px;line-height:1.5}
+    .qf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .qf-field-wrap{min-width:0}
+    .qf-field-wrap.full{grid-column:1/-1}
+    .qf-field{display:block;width:100%;min-width:0;height:42px;padding:10px 11px;border:1px solid #35353a;background:#0c0c0e;color:#ededee;outline:none}
+    .qf-field[readonly]{color:#8e8e94;background:#101012}
+    .qf-label{display:block;margin:0 0 6px;color:#98989e;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    .qf-hint{margin-top:5px;color:#77777e;font-size:10px;line-height:1.45}
+    .qf-penalty-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0;padding:12px;border:1px solid #2e2e33;background:#0b0b0c}
+    .qf-penalty-summary div{color:#85858b;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .qf-penalty-summary strong{display:block;margin-top:5px;color:#eee;font-family:Georgia,serif;font-size:22px;font-weight:400;letter-spacing:0;text-transform:none}
+    .qf-warning{margin:10px 0;padding:10px 12px;border-left:3px solid #945b42;background:rgba(148,91,66,.1);color:#c4aaa0;font-size:11px;line-height:1.5}
+    .qf-document{padding:18px 19px;border:1px solid #414147;background:#0a0a0b;color:#e7e7e8;white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.75}
+    .qf-result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    .qf-template-note{margin:0 0 12px;color:#8d8d94;font-size:11px;line-height:1.5}
+    .quick-fill-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 22px;border-top:1px solid #29292e;background:#0e0e10}
+    .quick-fill-footer-right{display:flex;align-items:center;gap:8px}
+    .quick-fill-footer .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+    @media(max-width:700px){
+      .quick-fill-head{padding:16px}
+      .quick-fill-progress-area{gap:12px;padding:12px 16px}
+      .quick-fill-progress-ring{flex-basis:52px;width:52px;height:52px}
+      .quick-fill-progress-core strong{font-size:15px}
+      .quick-fill-step{flex-direction:column;gap:4px;align-items:center;font-size:8px;text-align:center;letter-spacing:0}
+      .quick-fill-step b{width:22px;height:22px;flex-basis:22px}
+      .quick-fill-body{padding:17px 16px}
+      .quick-fill-footer{padding:12px 16px}
+      .quick-fill-footer .btn{padding:9px 10px;font-size:10px}
+    }
+    @media(max-width:520px){
+      .quick-fill-dialog{max-height:96vh}
+      .qf-category-grid{grid-template-columns:1fr}
+      .qf-fields{grid-template-columns:1fr}
+      .qf-field-wrap.full{grid-column:auto}
+      .qf-law-card{grid-template-columns:minmax(0,1fr) auto;padding:10px}
+      .qf-selected-chip{font-size:9px}
+      .quick-fill-footer-right{gap:6px}
+      .quick-fill-footer .btn{padding:8px 8px;font-size:9px}
+      .quick-fill-footer #quickFillRestart{max-width:92px;white-space:normal}
+    }
+
+    /* ===== ДОРАБОТКА БЫСТРОГО ЗАПОЛНЕНИЯ: ПЛОТНОСТЬ И СТАБИЛЬНАЯ ГЕОМЕТРИЯ ===== */
+    .quick-fill-dialog{
+      height:min(790px,calc(100vh - 36px));
+      min-height:570px;
+    }
+    .quick-fill-head{flex:0 0 91px;min-height:91px;align-items:center;padding-top:13px;padding-bottom:13px}
+    .quick-fill-progress-area{flex:0 0 82px;min-height:82px;padding-top:9px;padding-bottom:9px}
+    .quick-fill-body{flex:1 1 auto;min-height:0;padding-top:17px;padding-bottom:17px}
+    .quick-fill-footer{flex:0 0 62px;min-height:62px}
+    .qf-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .qf-category-card{min-height:54px;padding:8px 11px;gap:8px}
+    .qf-category-card strong{font-size:12px}
+    .qf-category-card small{margin-top:2px;font-size:9px}
+    .qf-category-number{flex:0 0 34px;width:34px;color:#b9b9bd;font-family:Georgia,serif;font-size:18px;text-align:left}
+    .qf-category-card[data-qf-category="__favorites__"] .qf-category-number{color:#d5b36f}
+    .qf-category-count{font-size:13px}
+    .qf-law-list{gap:3px;max-height:350px;padding-right:3px}
+    .qf-law-card{
+      display:grid;grid-template-columns:78px minmax(0,1fr) minmax(76px,auto) 19px;gap:9px;align-items:center;
+      width:100%;min-height:38px;padding:6px 9px;border:1px solid #28282d;background:#09090a;color:inherit;text-align:left;
+      cursor:pointer;transition:background .14s,border-color .14s,box-shadow .14s;
+    }
+    .qf-law-card:hover{border-color:#56565c;background:#101012}
+    .qf-law-card.selected{border-color:#79272d;background:rgba(122,31,38,.15);box-shadow:inset 3px 0 0 #9e1e25}
+    .qf-law-code{font-size:11px;white-space:nowrap}
+    .qf-law-title{min-width:0;margin:0;font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .qf-law-penalty{margin:0;color:#929298;font-size:9px;text-align:right;white-space:nowrap}
+    .qf-law-check{display:grid;place-items:center;width:17px;height:17px;border:1px solid #39393f;color:transparent;font-size:11px;line-height:1}
+    .qf-law-card.selected .qf-law-check{border-color:#96323a;background:#721d24;color:#fff}
+    .qf-selected-panel{margin-top:9px;padding:8px 10px}
+    .qf-selected-head{margin-bottom:6px;font-size:9px}
+    .qf-selected-chip{padding:3px 6px;font-size:9px}
+    .qf-description-accessible{display:none}
+    .qf-range-block{margin-top:13px;padding:13px 14px;border:1px solid #303036;background:#0b0b0c}
+    .qf-range-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .qf-range-head label{margin:0;color:#a4a4aa;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    .qf-range-value{color:#ededee;font-family:Georgia,serif;font-size:22px;white-space:nowrap}
+    .qf-range{display:block;width:100%;margin:4px 0 6px;accent-color:#b51f26;cursor:pointer}
+    .qf-range:disabled{opacity:.35;cursor:not-allowed}
+    .qf-range-scale{display:flex;justify-content:space-between;gap:10px;color:#77777e;font-size:9px}
+    .qf-penalty-summary{margin:11px 0 8px;padding:9px 11px}
+    .qf-penalty-summary strong{font-size:19px}
+    .qf-warning{margin:8px 0;padding:8px 10px;font-size:10px}
+    .quick-fill-footer-right{margin-left:auto}
+    .quick-fill-footer #quickFillRestart{min-width:126px}
+    @media(max-width:700px){
+      .quick-fill-dialog{height:calc(100dvh - 16px);max-height:none;min-height:0}
+      .quick-fill-head{flex-basis:82px;min-height:82px;padding:10px 13px}
+      .quick-fill-head h2{font-size:20px}
+      .quick-fill-progress-area{flex-basis:72px;min-height:72px;padding:8px 13px}
+      .quick-fill-body{padding:13px}
+      .quick-fill-footer{flex-basis:58px;min-height:58px;padding:8px 10px}
+      .qf-category-grid{grid-template-columns:1fr}
+      .qf-law-card{grid-template-columns:68px minmax(0,1fr) auto 17px;gap:6px;padding:6px 7px}
+      .qf-law-title{font-size:11px}
+      .qf-law-penalty{font-size:8px}
+      .quick-fill-footer #quickFillRestart{min-width:0}
+    }
+    @media(max-height:650px) and (min-width:701px){
+      .quick-fill-dialog{height:calc(100vh - 20px);min-height:0}
+      .quick-fill-head{flex-basis:76px;min-height:76px}
+      .quick-fill-progress-area{flex-basis:68px;min-height:68px}
+      .quick-fill-footer{flex-basis:56px;min-height:56px}
+    }
+    @media(max-width:520px){
+      .quick-fill-footer .btn{font-size:9px;padding:8px 7px}
+      .quick-fill-footer #quickFillRestart{max-width:none;white-space:nowrap}
+    }
+
+    @media print{.quick-fill-backdrop{display:none!important}}
+
+  
+/* =========================================================
+   DEPARTMENTHELPER — SOFT UI skin
+   Visual-only layer. Existing structure and application logic
+   are intentionally preserved.
+   ========================================================= */
+:root{
+  --paper:#19161b;--paper-2:#211c23;--paper-3:#29232c;
+  --ink:#eee8ed;--muted:#aaa0aa;--line:#342d37;
+  --accent:#c45b68;--accent-2:#91434f;--accent-3:#65313b;
+  --shadow:rgba(5,3,7,.72);--warn:#d28a68;--ok:#91a987;
+  --soft-hi:rgba(255,255,255,.075);--soft-lo:rgba(0,0,0,.62);
+  --soft-radius:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink)!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(173,91,112,.12),transparent 34%),
+    radial-gradient(ellipse at 90% 18%,rgba(124,91,132,.09),transparent 36%),
+    linear-gradient(145deg,#1d1920 0%,#17141a 55%,#1c171e 100%)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+body:before{opacity:.025!important}
+body:after{opacity:.35}
+.wrap{max-width:1380px}
+.topbar,nav{
+  background:rgba(27,23,30,.88)!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.055)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(18px)!important;
+}
+.topbar-inner{min-height:62px}
+.brand{color:#f4e9ed!important;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.topnav a,.topbar-button,nav a{
+  transition:color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+.topnav a{color:#a99ea9!important}
+.topnav a:hover,.topnav a.active{color:#fff!important}
+.topnav a.active:after{height:3px!important;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#d77b86,#a94d5d)!important;box-shadow:0 0 12px rgba(196,91,104,.42)}
+.topbar-button{
+  color:#e5dce4!important;background:linear-gradient(145deg,#29232d,#1b171e)!important;
+  border:1px solid rgba(255,255,255,.055)!important;border-radius:12px!important;
+  box-shadow:5px 5px 12px rgba(5,3,7,.48),-4px -4px 11px rgba(255,255,255,.045),inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+.topbar-button:hover{transform:translateY(-1px);box-shadow:6px 7px 15px rgba(5,3,7,.52),-3px -3px 10px rgba(255,255,255,.06)!important}
+.page-layout.wrap{gap:30px;padding-top:38px}
+.sidebar{
+  padding:17px 13px 22px!important;border-radius:18px;
+  background:linear-gradient(145deg,rgba(39,33,43,.86),rgba(25,21,29,.92));
+  border:1px solid rgba(255,255,255,.035);
+  box-shadow:9px 9px 22px rgba(5,3,7,.48),-6px -6px 18px rgba(255,255,255,.035),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.sidebar-heading{color:#8f8490!important}
+.section-nav-item,.sidebar-shortcut{
+  padding:10px 9px!important;border-radius:10px!important;
+  transition:all .2s ease!important;color:#a99eaa!important;
+}
+.section-nav-item:hover,.sidebar-shortcut:hover{
+  color:#fff!important;background:linear-gradient(145deg,#2c2630,#211c25)!important;
+  box-shadow:3px 3px 8px rgba(0,0,0,.32),-2px -2px 7px rgba(255,255,255,.035)!important;
+}
+.section-nav-item.active{
+  color:#f4dce1!important;background:linear-gradient(145deg,#2b222b,#211a23)!important;
+  box-shadow:inset 3px 3px 7px rgba(0,0,0,.4),inset -2px -2px 6px rgba(255,255,255,.035)!important;
+}
+.sidebar-divider{background:rgba(255,255,255,.07)!important}
+.page-title{color:#d77a87!important;text-shadow:0 4px 18px rgba(173,68,88,.18)}
+.page-meta{color:#a69aa7!important}
+.category-legend,.law-group,.feature-card,.calc-card,.panel,.case-card,.devlog-panel{
+  background:linear-gradient(145deg,rgba(41,35,46,.96),rgba(27,23,31,.98))!important;
+  border:1px solid rgba(255,255,255,.055)!important;border-radius:16px!important;
+  box-shadow:8px 8px 18px rgba(5,3,7,.48),-6px -6px 16px rgba(255,255,255,.035),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+.category-legend{color:#c9beca!important}
+.law-group{overflow:hidden}
+.law-group-head{
+  background:linear-gradient(145deg,rgba(47,40,52,.92),rgba(32,27,37,.96))!important;
+  transition:background .2s ease,box-shadow .2s ease!important;
+}
+.law-group-head:hover{background:linear-gradient(145deg,#342b39,#28212e)!important}
+.group-number,.group-count{color:#9c909e!important}
+.group-title{color:#eee6ed!important}
+.article,.law-article,.article-card{
+  border:1px solid rgba(255,255,255,.055)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#2b2530,#211c26)!important;
+  box-shadow:5px 5px 11px rgba(5,3,7,.38),-3px -3px 9px rgba(255,255,255,.035)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.article:hover,.law-article:hover,.article-card:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:7px 8px 15px rgba(5,3,7,.46),-3px -3px 10px rgba(255,255,255,.045)!important;
+}
+.article.selected,.law-article.selected,.article-card.selected{
+  border-color:rgba(211,112,128,.62)!important;
+  box-shadow:inset 4px 0 0 #c96b7a,4px 4px 10px rgba(0,0,0,.32),-2px -2px 7px rgba(255,255,255,.025)!important;
+}
+.code,.legend-code.felony{color:#df8290!important}
+.article-title{color:#f0e8ef!important}
+.article-text{color:#c2b7c4!important}
+.article-penalty{color:#e5d9e5!important}
+.badge{background:rgba(20,16,23,.42)!important;border-color:rgba(255,255,255,.09)!important;color:#b7aab8!important}
+#lawSearch,.control,.field,select,input,textarea{
+  color:#eee6ef!important;background:linear-gradient(145deg,#1c1820,#26202a)!important;
+  border:1px solid rgba(255,255,255,.065)!important;border-radius:11px!important;
+  box-shadow:inset 4px 4px 9px rgba(5,3,7,.55),inset -3px -3px 8px rgba(255,255,255,.035)!important;
+}
+#lawSearch{height:48px!important}
+#lawSearch::placeholder,input::placeholder,textarea::placeholder{color:#877c8b!important}
+#lawSearch:focus,.control:focus,.field:focus,input:focus,select:focus,textarea:focus{
+  border-color:rgba(211,112,128,.58)!important;
+  box-shadow:inset 3px 3px 7px rgba(5,3,7,.5),0 0 0 3px rgba(196,91,104,.12)!important;
+  outline:none!important;
+}
+.text-action{color:#d2c3d2!important;border-color:#98717c!important}
+.text-action:hover{color:#fff!important;border-color:#d77a87!important}
+.metric,.range-row,.selected-box,.mini,.cap,.notice{
+  border:1px solid rgba(255,255,255,.055)!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#2b2530,#211c26)!important;
+  box-shadow:inset 3px 3px 8px rgba(5,3,7,.34),inset -2px -2px 7px rgba(255,255,255,.025)!important;
+}
+.metric .n,.range-head strong,.mini b{color:#dc8190!important}
+.cap{border-left:3px solid #b85e6d!important;color:#d4c5d5}
+.notice{border-left:3px solid #d28a68!important}
+.chip{
+  color:#e4a0aa!important;border:1px solid rgba(206,112,128,.4)!important;border-radius:9px!important;
+  background:linear-gradient(145deg,#302630,#241d27)!important;
+  box-shadow:3px 3px 7px rgba(0,0,0,.35),-2px -2px 6px rgba(255,255,255,.03)!important;
+}
+.chip:hover{background:linear-gradient(145deg,#392b36,#2b202b)!important}
+.btn,.button,.action-button{
+  color:#fff0f2!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#bd6573,#873e4c)!important;
+  box-shadow:5px 5px 11px rgba(5,3,7,.48),-3px -3px 9px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.btn:hover,.button:hover,.action-button:hover{filter:brightness(1.08)!important;transform:translateY(-1px)!important;box-shadow:6px 7px 14px rgba(5,3,7,.5),-3px -3px 9px rgba(255,255,255,.065)!important}
+.btn:active,.button:active,.action-button:active{transform:translateY(1px)!important;box-shadow:inset 4px 4px 8px rgba(35,8,15,.35),inset -2px -2px 5px rgba(255,255,255,.08)!important}
+.btn.secondary{color:#e3a2ad!important;background:linear-gradient(145deg,#2d2631,#211b25)!important;border-color:rgba(207,117,132,.35)!important}
+.range{accent-color:#ca6c7b!important}
+input[type=checkbox],input[type=radio]{accent-color:#c96b7a!important}
+.preview{
+  border:1px solid rgba(215,151,161,.3)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#211b24,#2a222c)!important;
+  box-shadow:inset 5px 5px 12px rgba(0,0,0,.42),inset -4px -4px 10px rgba(255,255,255,.035)!important;
+}
+.preview h3{color:#e5cbd1!important}
+.preview-body{color:#e8dfe8!important}
+.modal-backdrop{background:rgba(8,5,10,.78)!important;backdrop-filter:blur(9px)}
+.editor-modal,.quick-fill-modal,.modal{
+  background:linear-gradient(145deg,#2a2430,#1d1922)!important;
+  border:1px solid rgba(215,151,161,.25)!important;border-radius:18px!important;
+  box-shadow:16px 16px 36px rgba(0,0,0,.6),-7px -7px 20px rgba(255,255,255,.035)!important;
+}
+.editor-head,.editor-actions,.editor-footnote{
+  background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.07)!important;
+}
+.editor-head h2{color:#f0e6ef}
+.law-edit,.editor-empty{
+  background:linear-gradient(145deg,#241f29,#1d1922)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:12px!important;
+  box-shadow:inset 3px 3px 7px rgba(0,0,0,.32),inset -2px -2px 6px rgba(255,255,255,.025)!important;
+}
+.delete-law{border-radius:9px!important}
+.toast{
+  background:linear-gradient(145deg,#342a37,#241e29)!important;color:#f5eaf1!important;
+  border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;
+  box-shadow:7px 7px 18px rgba(0,0,0,.5),-3px -3px 10px rgba(255,255,255,.04)!important;
+}
+.footer{color:#988d9a!important}
+:focus-visible{outline:2px solid rgba(215,125,141,.8)!important;outline-offset:3px}
+@media(max-width:760px){
+  .page-layout.wrap{display:block!important;padding-top:22px!important}
+  .sidebar{position:relative!important;top:auto!important;max-height:none!important;margin-bottom:22px!important}
+  .content-column{padding-bottom:32px!important}
+  .topbar-inner{gap:8px!important}
+  .topnav{gap:12px!important}
+  .topnav a{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+  </style>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#overview" aria-label="Арсенал — главная">
-        <span class="brand-mark">A</span>
-        <span class="brand-copy"><strong>АРСЕНАЛ</strong><small>СКЛАДСКОЙ УЧЁТ</small></span>
-      </a>
-      <nav class="main-nav" aria-label="Основная навигация">
-        <button class="nav-link active" data-view="overview">ОБЗОР</button>
-        <button class="nav-link" data-view="warehouse">СКЛАД</button>
-        <button class="nav-link" data-view="assigned">ЗАКРЕПЛЕНО</button>
-        <button class="nav-link" data-view="journal">ЖУРНАЛ</button>
+
+  <div class="parallax-bg" aria-hidden="true">
+    <div class="parallax-layer pl-glow-a" data-depth="14"></div>
+    <div class="parallax-layer pl-glow-b" data-depth="26"></div>
+    <div class="parallax-layer pl-glow-c" data-depth="8"></div>
+    <div class="parallax-layer pl-grid" data-depth="40"></div>
+    <div class="parallax-layer pl-noise" data-depth="18"></div>
+    <div class="parallax-layer pl-orb o1" data-depth="55"><i></i></div>
+    <div class="parallax-layer pl-orb o2" data-depth="70"></div>
+    <div class="parallax-layer pl-orb o3" data-depth="48"></div>
+    <div class="parallax-layer pl-orb o4" data-depth="62"></div>
+    <div class="parallax-layer pl-vignette" data-depth="4"></div>
+  </div>
+
+
+  <header class="topbar no-print">
+    <div class="wrap topbar-inner">
+      <nav class="topnav" aria-label="Основная навигация">
+        <a class="active" href="#laws">ПРАВИЛА</a>
+        <a href="#calculator">КАЛЬКУЛЯТОР</a>
+        <a href="#form">ШТРАФНОЙ БЛАНК</a>
+        <a href="#cases">МОИ ДЕЛА</a>
       </nav>
-      <div class="top-actions">
-        <span class="connection-state" id="connectionState"><i></i><span>ЛОКАЛЬНЫЙ РЕЖИМ</span></span>
-        <button class="btn btn-ghost btn-small" id="settingsBtn">НАСТРОЙКИ</button>
-        <button class="btn btn-primary btn-small" id="addWeaponBtn">＋ ДОБАВИТЬ</button>
-        <button class="user-pill hidden" id="userPill" title="Выйти из аккаунта"><span class="user-dot"></span><span id="userEmail">АККАУНТ</span><span class="exit-mark">↗</span></button>
+      <div class="topbar-actions">
+        <button type="button" class="topbar-button quick-fill-top-button" id="openQuickFill">БЫСТРОЕ ЗАПОЛНЕНИЕ</button>
+        <button type="button" class="topbar-button" id="snowToggle" aria-pressed="false">СНЕГ: ВЫКЛ</button>
+        <button type="button" class="topbar-button editor-top-button" id="openLawEditor">РЕДАКТОР</button>
       </div>
-      <button class="mobile-menu" id="mobileMenuBtn" aria-label="Открыть меню">☰</button>
     </div>
   </header>
 
-  <main class="app-shell">
+  <main class="wrap page-layout no-print" id="top">
     <aside class="sidebar">
-      <div class="side-label">РАЗДЕЛЫ УЧЁТА</div>
-      <button class="side-link active" data-view="overview"><span class="side-index">01</span> Сводка склада</button>
-      <button class="side-link" data-view="warehouse"><span class="side-index">02</span> Оружие на складе</button>
-      <button class="side-link" data-view="assigned"><span class="side-index">03</span> Закреплено за игроками</button>
-      <button class="side-link" data-view="journal"><span class="side-index">04</span> История операций</button>
-      <div class="side-divider"></div>
-      <div class="side-note">
-        <span class="side-label">ПРАВИЛО УЧЁТА</span>
-        <p>Каждая выдача и каждый возврат фиксируются в журнале. Проверяйте записи после операции.</p>
-      </div>
-      <div class="sidebar-footer">DEPARTMENT INVENTORY<br>BUILD 1.0.0</div>
+      <div class="sidebar-heading">РАЗДЕЛЫ СВОДА</div>
+      <nav id="sectionNav" class="section-nav" aria-label="Разделы свода законов"></nav>
+      <div class="sidebar-divider"></div>
+      <a class="sidebar-shortcut" href="#calculator">КАЛЬКУЛЯТОР НАКАЗАНИЙ</a>
+      <a class="sidebar-shortcut" href="#form">ШТРАФНОЙ БЛАНК</a>
+      <div class="sidebar-note">СЛУЖЕБНАЯ СПРАВКА<br>DEPARTMENT HELPER</div>
     </aside>
+    <div class="content-column">
+      <section id="laws" class="law-page">
+        <div class="page-heading">
+          <div class="page-heading-main">
+            <h1 class="page-title">СВОД ЗАКОНОВ</h1>
+            <p class="page-meta">Свод законов и служебная справка для сотрудников департаментов</p>
+          </div>
+          <img class="hate-logo" src="https://haterp.ru/static/assets/logo-hate.png" alt="HATE RP" width="100" height="60" decoding="async">
+        </div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-symbol" aria-hidden="true">⌕</span>
+            <input id="lawSearch" class="control" type="search" placeholder="Поиск по статьям: разбой, стрельба, 3.4...">
+          </div>
+          <select id="categoryFilter" class="control" aria-hidden="true" tabindex="-1"><option value="all">Все разделы</option></select>
+        </div>
+        <div class="law-toolbar">
+          <div class="law-stats">
+            <span>НАЙДЕНО <b id="countVisible">0</b></span>
+            <span>ВЫБРАНО <b id="countSelected">0</b></span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="text-action" id="toggleLawViewBtn" aria-pressed="false" title="Переключить плотность списка">Компактный вид</button>
+            <button type="button" class="text-action" id="expandAllBtn">Развернуть все</button>
+            <button type="button" class="text-action" id="collapseAllBtn">Свернуть все</button>
+            <button type="button" class="text-action" id="exportLawsBtn">Экспорт JSON ↓</button>
+            <button type="button" class="text-action" id="importLawsBtn">Импорт JSON ↑</button>
+            <input id="lawImportFile" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="category-legend" aria-label="Категории правонарушений">
+          <span class="legend-label">КАТЕГОРИИ ПРАВОНАРУШЕНИЙ</span>
+          <span><b class="legend-code admin">(i)</b> Административное правонарушение</span>
+          <span><b class="legend-code misdemeanor">(m)</b> Проступок</span>
+          <span><b class="legend-code felony">(f)</b> Уголовное преступление</span>
+        </div>
+        <div id="articleList" class="article-list"></div>
+      </section>
 
-    <section class="content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">HATE · SERVER / DEPARTMENT</div>
-          <h1 id="pageTitle">УЧЁТ АРСЕНАЛА</h1>
-          <p id="pageSubtitle">Общий склад оружия и история его перемещений</p>
+      <section id="calculator" class="card calc feature-card">
+        <div class="card-head"><h2>Калькулятор наказаний</h2><p>Суммирует максимальные санкции по выбранным статьям и учитывает общий предел Свода.</p></div>
+        <div class="card-body">
+          <div class="subtle" style="margin-bottom:7px">ВЫБРАННЫЕ СТАТЬИ</div>
+          <div id="selectedBox" class="selected-box"><span class="subtle">Пока ничего не выбрано</span></div>
+          <div class="totals">
+            <div class="metric"><span id="maxFine" class="n">0$</span><small>ШТРАФ МАКСИМУМ</small></div>
+            <div class="metric"><span id="maxTerm" class="n">0</span><small>СРОКОВ МАКСИМУМ</small></div>
+          </div>
+          <div class="range-row">
+            <div class="range-head"><span>Назначаемый штраф</span><strong id="fineRangeValue">$0</strong></div>
+            <input id="fineRange" class="range" type="range" min="0" max="0" value="0" step="1" disabled>
+            <div class="range-scale"><span>$0</span><span id="fineRangeMax">$0</span></div>
+          </div>
+          <div class="range-row">
+            <div class="range-head"><span>Назначаемые сроки</span><strong id="termRangeValue">0</strong></div>
+            <input id="termRange" class="range" type="range" min="0" max="0" value="0" step="1" disabled>
+            <div class="range-scale"><span>0</span><span id="termRangeMax">0</span></div>
+          </div>
+          <div class="calc-note">Ползунки задают фактически назначаемое наказание. Максимум рассчитывается по выбранным статьям с учётом общего предела Свода.</div>
+          <div id="capNotice" class="cap">Предел совокупности по ст. 1.9: не более 60 сроков лишения свободы и $750 штрафа.</div>
+          <div id="specialNotice" class="notice"></div>
+          <div class="actions">
+            <button class="btn secondary" id="clearSelection">Очистить</button>
+            <button class="btn" id="toForm">Перенести в бланк</button>
+          </div>
         </div>
-        <div class="heading-actions">
-          <button class="btn btn-ghost" id="exportBtn">ЭКСПОРТ CSV ↓</button>
-          <button class="btn btn-outline" id="newActionBtn">ЗАПИСАТЬ ОПЕРАЦИЮ</button>
+      </section>
+    <section id="form" class="card" style="margin-bottom:28px">
+      <div class="card-head"><h2>Помощник штрафного бланка</h2><p>Заполните поля — готовый текст появится справа/ниже и его можно скопировать или распечатать.</p></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div><label for="citizenName">Имя Фамилия обвиняемого</label><input id="citizenName" class="field" placeholder="Джей Мэй"></div>
+          <div><label for="passport">№ паспорта обвиняемого</label><input id="passport" class="field" placeholder="123456"></div>
+          <div><label for="officerName">Имя Фамилия сотрудника</label><input id="officerName" class="field" placeholder="Виктор Барри"></div>
+          <div><label for="department">Департамент</label><select id="department" class="field">
+            <option>Полицейский департамент Сен-Дени</option>
+            <option>Полицейский департамент Блэквотер</option>
+            <option>Шерифский офис Армадилло</option>
+            <option>Шерифский офис Валентайн</option>
+            <option>Шерифский офис Аннесбург</option>
+            <option>Шерифский офис Ван-Хорн</option>
+            <option>Шерифский офис Роудс</option>
+            <option>Шерифский офис Лимпани</option>
+            <option>Шерифский офис Строуберри</option>
+            <option>Шерифский офис Тамблвид</option>
+          </select></div>
+          <div><label for="rank">Звание сотрудника</label><input id="rank" class="field" value="сержант"></div>
+          <div><label for="issueDate">Дата выписки (Москва)</label><input id="issueDate" class="field" type="text" readonly></div>
+          <div class="span-2"><label for="articlesInput">Номера статей</label><input id="articlesInput" class="field" placeholder="3.4 (f), 5.1 (f), 8.1 (m)"></div>
+          <div><label for="fineInput">Сумма штрафа ($)</label><input id="fineInput" class="field" type="number" min="0" step="1" value="0"></div>
+          <div><label for="termInput">Количество сроков</label><input id="termInput" class="field" type="number" min="0" step="1" value="0"></div>
         </div>
+
+        <div class="template-heading">
+          <div class="section-title">Текст бланка</div>
+          <button class="btn secondary" id="toggleFineTemplate" type="button" aria-expanded="false" aria-controls="fineTemplateEditor">Настроить шаблон</button>
+        </div>
+        <section class="fine-template-editor" id="fineTemplateEditor" hidden aria-label="Настройка шаблона штрафного бланка">
+          <p class="fine-template-intro">Измените текст ниже. Значения в фигурных скобках будут автоматически заменены данными из заполненной формы. Шаблон применяется к предпросмотру, копированию и печати.</p>
+          <label for="fineTemplateInput">Ваш шаблон</label>
+          <textarea id="fineTemplateInput" class="field fine-template-input" rows="13" spellcheck="false"></textarea>
+          <div class="fine-template-help">
+            <strong>Доступные переменные:</strong>
+            <div class="fine-template-tokens">
+              <span><code>{citizen}</code> Имя обвиняемого</span>
+              <span><code>{passport}</code> Номер паспорта</span>
+              <span><code>{citizenPassport}</code> Имя и паспорт вместе</span>
+              <span><code>{articles}</code> Статьи обвинения</span>
+              <span><code>{fine}</code> Сумма штрафа</span>
+              <span><code>{term}</code> Количество сроков</span>
+              <span><code>{department}</code> Департамент</span>
+              <span><code>{rank}</code> Звание сотрудника</span>
+              <span><code>{officer}</code> Имя сотрудника</span>
+              <span><code>{issueDate}</code> Дата выписки</span>
+              <span><code>{dueDate}</code> Срок оплаты</span>
+              <span><code>{issueDateISO}</code> Дата выписки в формате ГГГГ-ММ-ДД</span>
+              <span><code>{dueDateISO}</code> Срок оплаты в формате ГГГГ-ММ-ДД</span>
+            </div>
+            <p>Переменные можно размещать в любом месте и повторять. Переносы строк сохраняются. Неизвестные переменные остаются в тексте без изменений.</p>
+          </div>
+          <div class="fine-template-actions">
+            <button class="btn" id="saveFineTemplate" type="button">Сохранить и применить</button>
+            <button class="btn secondary" id="resetFineTemplate" type="button">Вернуть стандартный</button>
+            <span id="fineTemplateStatus" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+        <div id="preview" class="preview"><h3>Штрафной бланк</h3><div id="previewText" class="preview-body"></div></div>
+        <div class="actions">
+          <button class="btn" id="copyBtn">Скопировать текст</button>
+          <button class="btn secondary" id="addToCasesBtn">В мои дела</button>
+          <button class="btn secondary" id="resetForm">Сбросить</button>
+        </div>
+        <p class="subtle" style="margin-top:12px">Срок оплаты автоматически считается как 3 календарных дня с даты выписки в соответствии со ст. 6.1.</p>
       </div>
-
-      <div class="demo-notice" id="demoNotice">
-        <span class="notice-icon">i</span>
-        <span><strong>Локальный режим.</strong> Записи сохраняются только в этом браузере. Для общего доступа подключите Supabase в настройках.</span>
-        <button class="notice-action" id="connectNowBtn">ПОДКЛЮЧИТЬ БАЗУ →</button>
-      </div>
-
-      <section class="view-panel active" id="view-overview">
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-top"><span>ВСЕГО ЕДИНИЦ</span><span class="stat-icon">▤</span></div><strong id="statTotal">0</strong><small>зарегистрировано в системе</small></article>
-          <article class="stat-card"><div class="stat-top"><span>НА СКЛАДЕ</span><span class="stat-icon green">＋</span></div><strong id="statStock">0</strong><small>доступно к выдаче</small></article>
-          <article class="stat-card"><div class="stat-top"><span>ЗАКРЕПЛЕНО</span><span class="stat-icon red">⌖</span></div><strong id="statAssigned">0</strong><small>на руках у игроков</small></article>
-          <article class="stat-card"><div class="stat-top"><span>ОПЕРАЦИИ</span><span class="stat-icon">≡</span></div><strong id="statToday">0</strong><small>за сегодня</small></article>
-        </div>
-
-        <div class="section-head"><div><span class="section-kicker">СОСТОЯНИЕ СИСТЕМЫ</span><h2>ТЕКУЩАЯ СИТУАЦИЯ</h2></div><span class="updated-label" id="updatedLabel">ОБНОВЛЕНО —</span></div>
-        <div class="overview-grid">
-          <article class="panel stock-overview">
-            <div class="panel-head"><div><span class="panel-kicker">01 / ДОСТУПНО</span><h3>На складе</h3></div><button class="text-action" data-goto="warehouse">ВЕСЬ СПИСОК →</button></div>
-            <div id="overviewStock" class="compact-list"></div>
-          </article>
-          <article class="panel assigned-overview">
-            <div class="panel-head"><div><span class="panel-kicker">02 / ВЫДАНО</span><h3>Закреплённое оружие</h3></div><button class="text-action" data-goto="assigned">ПОДРОБНЕЕ →</button></div>
-            <div id="overviewAssigned" class="compact-list"></div>
-          </article>
-          <article class="panel recent-overview">
-            <div class="panel-head"><div><span class="panel-kicker">03 / ПОСЛЕДНИЕ ЗАПИСИ</span><h3>Недавние операции</h3></div><button class="text-action" data-goto="journal">ЖУРНАЛ →</button></div>
-            <div id="overviewTransactions" class="recent-list"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="view-panel" id="view-warehouse">
-        <div class="toolbar">
-          <label class="search-box"><span>⌕</span><input id="warehouseSearch" type="search" placeholder="Поиск по названию, категории или номеру..."></label>
-          <select id="warehouseCategory" class="filter-select" aria-label="Фильтр по категории"><option value="">Все категории</option><option>Пистолет</option><option>Револьвер</option><option>Винтовка</option><option>Дробовик</option><option>Холодное оружие</option><option>Другое</option></select>
-          <span class="result-count" id="warehouseCount">0 ЕД.</span>
-        </div>
-        <div class="panel table-panel">
-          <div class="table-scroll"><table><thead><tr><th>НАИМЕНОВАНИЕ</th><th>КАТЕГОРИЯ</th><th>ИНВ. НОМЕР</th><th>СОСТОЯНИЕ</th><th class="align-right">ДЕЙСТВИЕ</th></tr></thead><tbody id="warehouseRows"></tbody></table></div>
-          <div class="empty-state hidden" id="warehouseEmpty"><span>⌕</span><strong>Ничего не найдено</strong><small>Измените поисковый запрос или добавьте оружие на склад.</small></div>
-        </div>
-      </section>
-
-      <section class="view-panel" id="view-assigned">
-        <div class="toolbar">
-          <label class="search-box"><span>⌕</span><input id="assignedSearch" type="search" placeholder="Поиск по игроку или оружию..."></label>
-          <span class="result-count" id="assignedCount">0 ЗАПИСЕЙ</span>
-        </div>
-        <div class="panel table-panel">
-          <div class="table-scroll"><table><thead><tr><th>ИГРОК</th><th>ОРУЖИЕ</th><th>КАТЕГОРИЯ</th><th>ИНВ. НОМЕР</th><th>ВЫДАНО</th><th class="align-right">ДЕЙСТВИЕ</th></tr></thead><tbody id="assignedRows"></tbody></table></div>
-          <div class="empty-state hidden" id="assignedEmpty"><span>⌖</span><strong>Нет закреплённого оружия</strong><small>После выдачи оружие появится в этом разделе.</small></div>
-        </div>
-      </section>
-
-      <section class="view-panel" id="view-journal">
-        <div class="toolbar">
-          <label class="search-box"><span>⌕</span><input id="journalSearch" type="search" placeholder="Поиск по оружию, игроку или сотруднику..."></label>
-          <select id="journalAction" class="filter-select" aria-label="Фильтр по операции"><option value="">Все операции</option><option>Приход</option><option>Выдача</option><option>Возврат</option><option>Списание</option></select>
-          <span class="result-count" id="journalCount">0 ЗАПИСЕЙ</span>
-        </div>
-        <div class="panel table-panel">
-          <div class="table-scroll"><table><thead><tr><th>ДАТА И ВРЕМЯ</th><th>ОПЕРАЦИЯ</th><th>ОРУЖИЕ</th><th>ИГРОК</th><th>КТО ПРОВЁЛ</th><th>ПРИМЕЧАНИЕ</th></tr></thead><tbody id="journalRows"></tbody></table></div>
-          <div class="empty-state hidden" id="journalEmpty"><span>≡</span><strong>Журнал пока пуст</strong><small>История появится после первой операции.</small></div>
-        </div>
-      </section>
-      <footer class="content-footer"><span>АРСЕНАЛ / СИСТЕМА СКЛАДСКОГО УЧЁТА</span><span>Все операции фиксируются в журнале</span></footer>
     </section>
+
+      <section id="cases" class="card feature-card" style="margin-bottom:28px">
+        <div class="card-head"><h2>Мои дела</h2><p>Локальный журнал задержаний и назначенных наказаний. Записи хранятся только в этом браузере.</p></div>
+        <div class="card-body">
+          <div class="case-toolbar"><span>СОХРАНЕНО ДЕЛ: <b id="caseCount">0</b></span></div>
+          <div id="caseList" class="case-list"><div class="case-empty">Пока нет сохранённых дел. Заполните штрафной бланк и нажмите «В мои дела».</div></div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <dialog class="modal" id="weaponModal">
-    <form id="weaponForm" class="modal-card">
-      <div class="modal-head"><div><span class="modal-kicker">СКЛАД / НОВАЯ ЗАПИСЬ</span><h2>ДОБАВИТЬ ОРУЖИЕ</h2></div><button type="button" class="modal-close" data-close="weaponModal">×</button></div>
-      <div class="form-grid">
-        <label class="field full"><span>НАЗВАНИЕ ОРУЖИЯ *</span><input name="name" required maxlength="100" placeholder="Например, Schofield Revolver"></label>
-        <label class="field"><span>КАТЕГОРИЯ</span><select name="category"><option>Револьвер</option><option>Пистолет</option><option>Винтовка</option><option>Дробовик</option><option>Холодное оружие</option><option>Другое</option></select></label>
-        <label class="field"><span>ИНВЕНТАРНЫЙ / СЕРИЙНЫЙ НОМЕР</span><input name="serial" maxlength="60" placeholder="Необязательно"></label>
-        <label class="field full"><span>ПРИМЕЧАНИЕ</span><textarea name="notes" rows="2" maxlength="500" placeholder="Состояние, комплектность и т. п."></textarea></label>
-        <label class="field full"><span>КТО ПРИНИМАЕТ ОРУЖИЕ *</span><input name="actor" required maxlength="80" placeholder="Имя сотрудника"></label>
+  <div class="modal-backdrop quick-fill-backdrop" id="quickFillModal" aria-hidden="true">
+    <section class="quick-fill-dialog" role="dialog" aria-modal="true" aria-labelledby="quickFillTitle">
+      <header class="quick-fill-head">
+        <div>
+          <span class="quick-fill-kicker">DEPARTMENT HELPER · МАСТЕР ОФОРМЛЕНИЯ</span>
+          <h2 id="quickFillTitle">Быстрое заполнение</h2>
+          <p>Последовательно оформите обвинение и подготовьте штрафной бланк.</p>
+        </div>
+        <button type="button" class="quick-fill-close" id="quickFillClose" aria-label="Закрыть окно">×</button>
+      </header>
+      <div class="quick-fill-progress-area">
+        <div class="quick-fill-progress-ring" id="quickFillProgressRing" style="--qf-progress:25%">
+          <div class="quick-fill-progress-core"><strong id="quickFillProgressPercent">25%</strong><span>ГОТОВНОСТЬ</span></div>
+        </div>
+        <div class="quick-fill-steps" id="quickFillSteps">
+          <div class="quick-fill-step active" data-step="1"><b>01</b><span>Законы</span></div>
+          <div class="quick-fill-step" data-step="2"><b>02</b><span>Гражданин</span></div>
+          <div class="quick-fill-step" data-step="3"><b>03</b><span>Сотрудник</span></div>
+          <div class="quick-fill-step" data-step="4"><b>04</b><span>Бланк</span></div>
+        </div>
       </div>
-      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="weaponModal">ОТМЕНА</button><button class="btn btn-primary" type="submit">ДОБАВИТЬ НА СКЛАД</button></div>
-      <p class="form-error" id="weaponError"></p>
-    </form>
-  </dialog>
+      <div class="quick-fill-body" id="quickFillBody" aria-live="polite"></div>
+      <footer class="quick-fill-footer">
+        <button type="button" class="btn secondary" id="quickFillBack">Назад</button>
+        <div class="quick-fill-footer-right">
+          <button type="button" class="btn secondary" id="quickFillRestart">Начать заново</button>
+          <button type="button" class="btn" id="quickFillNext" disabled>Продолжить</button>
+        </div>
+      </footer>
+    </section>
+  </div>
 
-  <dialog class="modal" id="actionModal">
-    <form id="actionForm" class="modal-card">
-      <div class="modal-head"><div><span class="modal-kicker" id="actionKicker">СКЛАД / ОПЕРАЦИЯ</span><h2 id="actionTitle">ВЫДАТЬ ОРУЖИЕ</h2></div><button type="button" class="modal-close" data-close="actionModal">×</button></div>
-      <div class="selected-weapon hidden" id="selectedWeapon"></div>
-      <div class="form-grid">
-        <label class="field full hidden" id="actionWeaponField"><span>ВЫБЕРИТЕ ОРУЖИЕ *</span><select name="weaponChoice" id="actionWeaponSelect" required></select></label>
-        <label class="field full hidden" id="actionKindField"><span>ТИП ОПЕРАЦИИ *</span><select name="actionChoice" id="actionKindSelect" required></select></label>
-        <input type="hidden" name="weaponId">
-        <input type="hidden" name="action">
-        <label class="field full" id="playerField"><span>ИГРОК, ЗА КОТОРЫМ ЗАКРЕПЛЯЕТСЯ *</span><input name="player" maxlength="100" placeholder="Имя / игровой ID"></label>
-        <label class="field full"><span>КТО ПРОВОДИТ ОПЕРАЦИЮ *</span><input name="actor" required maxlength="80" placeholder="Имя сотрудника"></label>
-        <label class="field full"><span id="actionNoteLabel">ПРИМЕЧАНИЕ</span><textarea name="notes" rows="2" maxlength="500" placeholder="Дополнительная информация"></textarea></label>
+  <div class="modal-backdrop" id="lawEditor" aria-hidden="true">
+    <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="editor-head">
+        <div><h2 id="editorTitle">Редактор свода законов</h2><p>Меняйте существующие статьи, добавляйте новые или удаляйте ненужные. Изменения сохраняются только в этом браузере.</p></div>
+        <button class="btn secondary" id="closeLawEditor">Закрыть</button>
       </div>
-      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="actionModal">ОТМЕНА</button><button class="btn btn-primary" type="submit" id="actionSubmit">ПОДТВЕРДИТЬ</button></div>
-      <p class="form-error" id="actionError"></p>
-    </form>
-  </dialog>
-
-  <dialog class="modal" id="settingsModal">
-    <form id="settingsForm" class="modal-card">
-      <div class="modal-head"><div><span class="modal-kicker">КОНФИГУРАЦИЯ / СИНХРОНИЗАЦИЯ</span><h2>НАСТРОЙКИ БАЗЫ</h2></div><button type="button" class="modal-close" data-close="settingsModal">×</button></div>
-      <div class="settings-explainer"><strong>Общий доступ для всех участников</strong><p>Укажите URL проекта Supabase и публичный anon key. После сохранения войдите под учётной записью Supabase. Секретный service_role key сюда добавлять нельзя.</p></div>
-      <div class="form-grid">
-        <label class="field full"><span>SUPABASE PROJECT URL</span><input name="url" type="url" placeholder="https://xxxx.supabase.co"></label>
-        <label class="field full"><span>SUPABASE ANON / PUBLISHABLE KEY</span><textarea name="key" rows="3" placeholder="eyJhbGciOi... или sb_publishable_..."></textarea></label>
+      <div class="editor-list" id="editorList"></div>
+      <div class="editor-actions">
+        <button class="btn secondary" id="addLawBtn">+ Добавить статью</button>
+        <span class="spacer"></span>
+        <button class="btn secondary" id="resetLawsBtn">Вернуть исходный Свод</button>
+        <button class="btn" id="saveLawsBtn">Сохранить изменения</button>
       </div>
-      <div class="setup-steps"><span>1. Создайте проект Supabase.</span><span>2. Выполните SQL из файла <b>supabase-schema.sql</b>.</span><span>3. Создайте пользователям учётные записи в Authentication.</span><span>4. Каждый участник вводит эти настройки один раз на своём устройстве.</span></div>
-      <div class="modal-actions settings-actions"><button type="button" class="btn btn-ghost" id="disconnectBtn">ОТКЛЮЧИТЬ БАЗУ</button><button type="button" class="btn btn-ghost" data-close="settingsModal">ЗАКРЫТЬ</button><button class="btn btn-primary" type="submit">СОХРАНИТЬ И ПОДКЛЮЧИТЬ</button></div>
-      <p class="form-error" id="settingsError"></p>
-    </form>
-  </dialog>
+      <div class="editor-footnote">Для максимального штрафа оставляйте поле пустым, если в статье верхний предел не указан. Для альтернативной санкции используйте «Штраф ИЛИ арест».</div>
+    </div>
+  </div>
 
-  <dialog class="modal login-modal" id="loginModal">
-    <form id="loginForm" class="modal-card">
-      <div class="login-emblem">A</div>
-      <div class="modal-head centered"><div><span class="modal-kicker">ОБЩАЯ БАЗА / АВТОРИЗАЦИЯ</span><h2>ВХОД В СИСТЕМУ</h2><p>Данные доступны только авторизованным участникам.</p></div></div>
-      <div class="form-grid">
-        <label class="field full"><span>EMAIL</span><input name="email" type="email" autocomplete="username" required placeholder="name@example.com"></label>
-        <label class="field full"><span>ПАРОЛЬ</span><input name="password" type="password" autocomplete="current-password" required placeholder="Пароль"></label>
+  <section class="print-only"><div class="print-sheet"><h1>Штрафной бланк</h1><div class="preview"><div id="printText" class="preview-body"></div></div></div></section>
+
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+
+
+  <!-- НЕМОДАЛЬНЫЙ ДЕВЛОГ: небольшое окно в правом нижнем углу -->
+  <aside class="devlog-widget no-print" id="devlogWidget" aria-label="Девлог — последние обновления сайта">
+    <section class="devlog-panel" id="devlogPanel" aria-labelledby="devlogHeading">
+      <header class="devlog-header">
+        <div class="devlog-heading">
+          <span class="devlog-kicker">ОБНОВЛЕНИЯ САЙТА</span>
+          <h2 id="devlogHeading">Девлог</h2>
+        </div>
+        <button class="devlog-toggle" id="devlogToggle" type="button" aria-controls="devlogContent" aria-expanded="true" aria-label="Свернуть девлог" title="Свернуть">−</button>
+      </header>
+      <div class="devlog-content" id="devlogContent">
+        <div id="devlogEntries"></div>
       </div>
-      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="loginSettingsBtn">НАСТРОЙКИ БАЗЫ</button><button class="btn btn-primary" type="submit">ВОЙТИ</button></div>
-      <p class="form-error" id="loginError"></p>
-      <p class="login-footnote">Учётные записи создаются администратором в Supabase → Authentication → Users.</p>
-    </form>
-  </dialog>
+    </section>
+  </aside>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <footer class="footer no-print"><div class="wrap"><strong>ОФФЛАЙН RP-ПОДСКАЗКА</strong> · данные внесены по прикреплённому Своду Законов</div></footer>
+
+  <script>
+    /*
+      ===== НАСТРОЙКА ДЕВЛОГА =====
+      Чтобы изменить обновления, редактируйте только массив DEVLOG_UPDATES:
+      date        — дата обновления;
+      title       — короткое название добавления;
+      description — описание, которое увидят посетители.
+      Для нового обновления скопируйте один объект { date, title, description }.
+    */
+    const DEVLOG_UPDATES = [
+      {
+        date: '22.11.2026',
+        title: 'Быстрое заполнение',
+        description: 'Добавлен пошаговый мастер оформления штрафного бланка: выбор статей из разных глав, данные гражданина и сотрудника, назначение санкций и формирование документа по действующему шаблону.'
+      },
+      {
+        date: '22.11.2026',
+        title: 'СВОЙ ШАБЛОН БЛАНКОВ!',
+        description: 'Добавлен редактор шаблона штрафного бланка. Можно настроить собственный текст, использовать переменные для данных формы и сохранять шаблон в браузере.'
+      },
+      {
+        date: '22.11.2026',
+        title: 'Компактный список законов',
+        description: 'Добавлено переключение между обычным и компактным отображением. В компактном режиме законы занимают меньше места, а выбранный режим запоминается в браузере.'
+      },
+      {
+        date: '22.11.2026',
+        title: 'Копирование законов',
+        description: 'В карточке каждого закона появилась кнопка «Скопировать». Она копирует номер, тяжесть и название в готовом формате.'
+      },
+      {
+        date: '22.11.2026',
+        title: 'Избранные статьи',
+        description: 'Теперь статью можно отметить звёздочкой. Все отмеченные законы собираются в отдельной категории «Избранные».'
+      },
+      {
+        date: '22.11.2026',
+        title: 'Раздел «Мои дела»',
+        description: 'В штрафном бланке появилась кнопка «В мои дела». Она сохраняет обвиняемого, статьи и назначенное наказание в личный журнал браузера.'
+      }
+    ];
+
+    const LAW = (code, category, title, text, fineMax, termMax, mode='and', extra={}) => ({code,category,title,text,fineMax,termMax,mode,...extra});
+    const defaultLaws = [
+      LAW('2.1','Мелкие правонарушения','Нарушение общественного порядка','Нарушение общественного порядка, включая хулиганство, непристойное поведение и опасную езду в черте города.',20,0),
+      LAW('2.2','Мелкие правонарушения','Надругательство над телами умерших','Надругательство над телами умерших либо осквернение мест захоронения.',50,15,'or',{alt:true}),
+      LAW('2.3','Мелкие правонарушения','Безосновательная стрельба','Безосновательная стрельба в черте города.',null,15,'or',{fineMin:15,alt:true,special:'Максимальный штраф прямо не указан; указана сумма от $15. При выборе альтернативного наказания доступен арест до 15 сроков.'}),
+      LAW('2.4','Мелкие правонарушения','Охота в черте города','Охота в черте города.',15,0),
+      LAW('2.5','Мелкие правонарушения','Несогласованное массовое мероприятие','Участие в несогласованном массовом мероприятии.',25,15,'or',{alt:true,special:'Для организатора наказание в двойном размере в пределах общих ограничений.'}),
+      LAW('2.6','Мелкие правонарушения','Незаконная добыча золота','Добыча золота вне установленных ограничений; запрещены стационарные установки и иные технические средства.',50,15,'and',{special:'Также предусмотрена конфискация инструментов, оборудования и незаконно добытых ресурсов.'}),
+      LAW('3.1','Имущественные преступления','Ограбление / попытка ограбления','Ограбление либо попытка ограбления.',150,35),
+      LAW('3.2','Имущественные преступления','Кража имущества','Тайное хищение чужого имущества.',75,15),
+      LAW('3.3','Имущественные преступления','Угон движимого имущества','Угон движимого имущества, включая лошадей и повозки.',50,15),
+      LAW('3.4','Имущественные преступления','Разбой','Нападение с целью хищения с применением насилия или угрозой его применения.',200,40),
+      LAW('3.5','Имущественные преступления','Вымогательство','Требование передачи имущества под угрозой.',100,15),
+      LAW('3.6','Имущественные преступления','Мошенничество','Хищение путём обмана или злоупотребления доверием.',75,15),
+      LAW('3.7','Имущественные преступления','Приобретение / сбыт преступного имущества','Приобретение либо сбыт имущества, заведомо добытого преступным путём.',50,15),
+      LAW('4.1','Преступления против личности и здоровья','Лёгкий вред здоровью / домогательства','Нанесение лёгкого вреда здоровью либо домогательства, включая физические или серьёзные вербальные угрозы.',35,15),
+      LAW('4.2','Преступления против личности и здоровья','Тяжкий вред здоровью','Нанесение тяжкого вреда здоровью.',75,15),
+      LAW('4.3','Преступления против личности и здоровья','Насильственные действия сексуального характера','Насильственные действия сексуального характера.',150,45),
+      LAW('4.4','Преступления против личности и здоровья','Похищение / удержание человека','Похищение либо удержание человека против его воли.',150,40),
+      LAW('4.5','Преступления против личности и здоровья','Рабовладение','Рабовладение.',120,35),
+      LAW('4.6','Преступления против личности и здоровья','Убийство человека','Убийство человека.',350,60),
+      LAW('4.6.','Преступления против личности и здоровья','Покушение на убийство','Покушение на убийство.',175,45),
+      LAW('4.7','Преступления против личности и здоровья','Клевета','Распространение заведомо ложных сведений, порочащих честь, достоинство либо репутацию.',100,15),
+      LAW('4.8','Преступления против личности и здоровья','Противоестественные развратные деяния','Мужеложство, скотоложство и иные противоестественные развратные деяния, включая публичное обнажение срамных мест.',50,15),
+      LAW('5.1','Преступления против власти и правосудия','Нападение на представителя закона','Нападение на представителя закона при исполнении обязанностей.',175,45),
+      LAW('5.2','Преступления против власти и правосудия','Создание помех представителю закона','Создание помех представителю закона при исполнении законных обязанностей.',35,15),
+      LAW('5.3','Преступления против власти и правосудия','Неподчинение законному требованию','Неподчинение законному требованию представителя закона.',35,15),
+      LAW('5.4','Преступления против власти и правосудия','Предложение взятки','Предложение взятки должностному лицу.',35,15),
+      LAW('5.5','Преступления против власти и правосудия','Присвоение полномочий','Незаконное присвоение полномочий должностного лица либо представителя закона.',120,35),
+      LAW('5.6','Преступления против власти и правосудия','Уклонение от правосудия','Уклонение от правосудия, включая побег из-под стражи, уничтожение/сокрытие улик и содействие беглецу.',120,45),
+      LAW('6.1','Экономические и должностные преступления','Неуплата штрафа','Штраф выплачивается в течение трёх дней; после этого он считается неуплаченным. Неуплата наказывается удвоением суммы и арестом.',null,15,'and',{dynamicFine:true,special:'Сумма наказания зависит от исходного штрафа; расчёт удвоения вводится вручную.'}),
+      LAW('6.2','Экономические и должностные преступления','Дача / получение взятки','Дача или получение взятки, а также использование государственной должности в личных корыстных целях.',120,45),
+      LAW('6.3','Экономические и должностные преступления','Подделка официальных документов','Подделка официальных документов.',150,35),
+      LAW('6.4','Экономические и должностные преступления','Предпринимательство до 21 года','Ведение предпринимательской деятельности лицом, не достигшим 21 года.',80,0,'and',{special:'Штраф оплачивается опекуном.'}),
+      LAW('6.5','Экономические и должностные преступления','Превышение полномочий / халатность','Превышение должностных полномочий либо халатность представителя власти, повлёкшая существенный ущерб.',300,50,'and',{special:'Может повлечь лишение должности.'}),
+      LAW('6.6','Экономические и должностные преступления','Неоказание первой помощи','Умышленное неоказание первой помощи нуждающемуся представителем закона либо медицинским работником при реальной возможности оказать помощь.',200,15,'or',{alt:true,special:'В статье указано: арест или штраф до $200.'}),
+      LAW('7.3','Исправительные работы','Уклонение от исправительных работ','Умышленное уклонение от назначенных исправительных работ.',0,45),
+      LAW('8.1','Огнестрельное оружие','Торговля оружием вне лицензированных магазинов','Торговля оружием вне лицензированных оружейных магазинов.',90,15),
+      LAW('8.2','Огнестрельное оружие','Незарегистрированное / чужое оружие','Хранение незарегистрированного оружия либо оружия другого лица без законного основания.',45,15,'or',{alt:true,special:'Оружие подлежит конфискации либо возвращается законному владельцу.'}),
+      LAW('9.1 до 5 унций','Наркотические вещества','Наркотики до 5 унций','Хранение либо распространение наркотических веществ в объёме до 5 унций включительно.',35,15),
+      LAW('9.1 свыше 5 унций','Наркотические вещества','Наркотики свыше 5 унций','Хранение либо распространение наркотических веществ в объёме свыше 5 унций.',75,35),
+      LAW('11.3 первичное','Браконьерство','Незаконная охота на легендарного лося — первичное','Первичное нарушение правил охоты на перечисленных легендарных лосей.',45,0,'and',{special:'Изъятие всех незаконно добытых материалов.'}),
+      LAW('11.3 повторное','Браконьерство','Незаконная охота на легендарного лося — повторное','Повторное нарушение правил охоты на перечисленных легендарных лосей.',95,15,'and',{special:'Изъятие оружия и незаконно добытых материалов.'}),
+      LAW('11.4','Браконьерство','Причинение вреда легендарному животному','Причинение вреда указанным животным без добычи материалов.',50,15),
+      LAW('12.2','Незаконный вылов водных ресурсов','Первичное нарушение','Первичное использование рыболовных сетей в запрещённых акваториях.',40,0,'and',{special:'Изъятие незаконно добытых водных ресурсов; сети при первом нарушении не изымаются.'}),
+      LAW('12.3','Незаконный вылов водных ресурсов','Повторное нарушение','Повторное использование рыболовных сетей в запрещённых акваториях.',80,15,'and',{special:'Рыболовные сети подлежат обязательному изъятию без права возврата.'}),
+    ];
+    const LEGAL_CATEGORY_BY_CODE = {
+      '2.1':'i','2.2':'m','2.3':'m','2.4':'i','2.5':'i','2.6':'m',
+      '3.1':'m','3.2':'m','3.3':'m','3.4':'f','3.5':'m','3.6':'m','3.7':'m',
+      '4.1':'m','4.2':'m','4.3':'f','4.4':'f','4.5':'f','4.6':'f','4.6-покушение':'f','4.7':'m','4.8':'m',
+      '5.1':'f','5.2':'m','5.3':'m','5.4':'m','5.5':'f','5.6':'f',
+      '6.1':'m','6.2':'f','6.3':'f','6.4':'m','6.5':'f','6.6':'f',
+      '7.3':'m','8.1':'m','8.2':'m','9.1 до 5 унций':'m','9.1 свыше 5 унций':'f',
+      '11.3 первичное':'m','11.3 повторное':'m','11.4':'m','12.2':'m','12.3':'m'
+    };
+    const VALID_LEGAL_CATEGORIES=new Set(['i','m','f']);
+    function inferLegalCategory(code, fallback='m'){ return LEGAL_CATEGORY_BY_CODE[code] || (VALID_LEGAL_CATEGORIES.has(fallback)?fallback:'m'); }
+    function articleLabel(l){ return `${l.code} (${l.legalCategory || inferLegalCategory(l.code)})`; }
+
+    const LAW_STORAGE_KEY='san_denis_laws_v1';
+    const FAVORITES_STORAGE_KEY='departmenthelper_favorite_laws_v1';
+    const CASES_STORAGE_KEY='departmenthelper_cases_v1';
+    let laws = loadSavedLaws();
+    let favoriteCodes = loadFavoriteCodes();
+    let showFavoritesOnly = false;
+    let savedCases = loadSavedCases();
+    const COMPACT_VIEW_STORAGE_KEY='departmenthelper_compact_law_view_v1';
+    let compactLawView=false;
+    try{compactLawView=localStorage.getItem(COMPACT_VIEW_STORAGE_KEY)==='1';}catch(error){}
+    defaultLaws.forEach(l=>{ if(!l.legalCategory) l.legalCategory=inferLegalCategory(l.code); });
+
+    function loadFavoriteCodes(){
+      try{
+        const value=JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY)||'[]');
+        return new Set(Array.isArray(value)?value.map(String).filter(code=>laws.some(law=>law.code===code)):[]);
+      }catch(error){return new Set();}
+    }
+    function saveFavoriteCodes(){
+      try{localStorage.setItem(FAVORITES_STORAGE_KEY,JSON.stringify([...favoriteCodes]));}
+      catch(error){showToast('Не удалось сохранить избранное в этом браузере.');}
+    }
+    function loadSavedCases(){
+      try{
+        const value=JSON.parse(localStorage.getItem(CASES_STORAGE_KEY)||'[]');
+        return Array.isArray(value)?value.filter(item=>item&&typeof item==='object'):[];
+      }catch(error){return [];}
+    }
+    function saveCases(){
+      try{localStorage.setItem(CASES_STORAGE_KEY,JSON.stringify(savedCases));}
+      catch(error){showToast('Не удалось сохранить дело. Возможно, переполнено хранилище браузера.');}
+    }
+
+    function loadSavedLaws(){
+      try{
+        const raw=localStorage.getItem(LAW_STORAGE_KEY);
+        if(!raw) return defaultLaws.map(x=>({...x}));
+        const parsed=JSON.parse(raw);
+        if(!Array.isArray(parsed)) return defaultLaws.map(x=>({...x}));
+        return parsed.map(normalizeLaw).filter(x=>x.code);
+      }catch(e){ return defaultLaws.map(x=>({...x})); }
+    }
+    function normalizeLaw(l){
+      return {
+        code:String(l.code??'').trim(),
+        category:String(l.category??'Общие положения').trim()||'Общие положения',
+        legalCategory:VALID_LEGAL_CATEGORIES.has(l.legalCategory)?l.legalCategory:inferLegalCategory(String(l.code??'').trim()),
+        title:String(l.title??'Новая статья').trim()||'Новая статья',
+        text:String(l.text??'').trim(),
+        fineMax:(l.fineMax===null||l.fineMax===''||Number.isNaN(Number(l.fineMax)))?null:Math.max(0,Number(l.fineMax)),
+        termMax:Math.max(0,Number(l.termMax)||0),
+        mode:l.mode==='or'?'or':'and',
+        alt:Boolean(l.alt),
+        fineMin:(l.fineMin===''||l.fineMin===undefined||l.fineMin===null||Number.isNaN(Number(l.fineMin)))?null:Math.max(0,Number(l.fineMin)),
+        special:String(l.special??'').trim(),
+        dynamicFine:Boolean(l.dynamicFine)
+      };
+    }
+    function saveLaws(){ localStorage.setItem(LAW_STORAGE_KEY, JSON.stringify(laws.map(normalizeLaw))); }
+    function resetLaws(){ laws=defaultLaws.map(x=>({...x})); saveLaws(); selected.clear(); refreshCategories(); render(); renderSelected(); calc(); updatePreview(); }
+    function refreshCategories(){
+      const current=categoryEl?.value||'all';
+      if(!categoryEl) return;
+      categoryEl.innerHTML='<option value="all">Все разделы</option>';
+      [...new Set(laws.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')).forEach(c=>{
+        const o=document.createElement('option');o.value=c;o.textContent=c;categoryEl.appendChild(o);
+      });
+      categoryEl.value=[...categoryEl.options].some(o=>o.value===current)?current:'all';
+      renderSectionNav();
+    }
+    function renderSectionNav(){
+      const nav=document.getElementById('sectionNav');
+      if(!nav) return;
+      nav.innerHTML='';
+
+      const favoritesButton=document.createElement('button');
+      favoritesButton.type='button';
+      favoritesButton.className='section-nav-item favorites-nav-item'+(showFavoritesOnly?' active':'');
+      favoritesButton.dataset.groupId='law-group-favorites';
+      favoritesButton.innerHTML='<span class="nav-number">★</span><span>ИЗБРАННЫЕ <small>('+favoriteCodes.size+')</small></span>';
+      favoritesButton.addEventListener('click',()=>{
+        showFavoritesOnly=true;
+        document.getElementById('lawSearch').value='';
+        categoryEl.value='all';
+        render();
+        const group=document.getElementById('law-group-favorites');
+        if(group){group.classList.add('open');group.scrollIntoView({behavior:'smooth',block:'start'});}
+      });
+      nav.appendChild(favoritesButton);
+
+      const categories=[...new Set(laws.map(x=>x.category).filter(Boolean))];
+      categories.forEach((category,index)=>{
+        const first=laws.find(l=>l.category===category);
+        const match=first?String(first.code).match(/^([0-9]+)/):null;
+        const number=match?match[1]:String(categories.indexOf(category)+1).padStart(2,'0');
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='section-nav-item';
+        button.dataset.groupId='law-group-'+index;
+        button.innerHTML='<span class="nav-number">'+escapeHtml(number)+'.</span><span>'+escapeHtml(category)+'</span>';
+        button.addEventListener('click',()=>{
+          showFavoritesOnly=false;
+          document.getElementById('lawSearch').value='';
+          categoryEl.value='all';
+          render();
+          const group=document.getElementById(button.dataset.groupId);
+          if(group){
+            group.classList.add('open');
+            const toggle=group.querySelector('.group-toggle');
+            if(toggle)toggle.textContent='−';
+            const currentButton=nav.querySelector('.section-nav-item[data-group-id="'+group.id+'"]');
+            nav.querySelectorAll('.section-nav-item').forEach(item=>item.classList.toggle('active',item===currentButton));
+            group.scrollIntoView({behavior:'smooth',block:'start'});
+          }
+        });
+        nav.appendChild(button);
+      });
+    }
+
+    const categoryEl=document.getElementById('categoryFilter');
+    refreshCategories();
+    const listEl=document.getElementById('articleList'), selectedBox=document.getElementById('selectedBox');
+    const toggleLawViewBtn=document.getElementById('toggleLawViewBtn');
+    function applyLawViewPreference(){
+      listEl.classList.toggle('compact',compactLawView);
+      if(toggleLawViewBtn){
+        toggleLawViewBtn.textContent=compactLawView?'Обычный вид':'Компактный вид';
+        toggleLawViewBtn.setAttribute('aria-pressed',compactLawView?'true':'false');
+        toggleLawViewBtn.title=compactLawView?'Переключить на обычный список':'Переключить на компактный список';
+      }
+    }
+    toggleLawViewBtn?.addEventListener('click',()=>{
+      compactLawView=!compactLawView;
+      applyLawViewPreference();
+      try{localStorage.setItem(COMPACT_VIEW_STORAGE_KEY,compactLawView?'1':'0');}catch(error){}
+    });
+    applyLawViewPreference();
+    const selected=new Set();
+    const fineRange=document.getElementById('fineRange');
+    const termRange=document.getElementById('termRange');
+    const fineRangeValue=document.getElementById('fineRangeValue');
+    const termRangeValue=document.getElementById('termRangeValue');
+    const fineRangeMax=document.getElementById('fineRangeMax');
+    const termRangeMax=document.getElementById('termRangeMax');
+
+    function syncRanges(maxFine, maxTerm, unknownFine=false, preserve=false){
+      const oldFine=Number(fineRange.value)||0, oldTerm=Number(termRange.value)||0;
+      fineRange.max=String(maxFine);
+      fineRange.dataset.unknownFine=unknownFine?'1':'0';
+      termRange.max=String(maxTerm);
+      fineRange.disabled=unknownFine || maxFine<=0;
+      termRange.disabled=maxTerm<=0;
+      if(!preserve){
+        fineRange.value=String(Math.min(oldFine,maxFine));
+        termRange.value=String(Math.min(oldTerm,maxTerm));
+      }else{
+        fineRange.value=String(Math.min(Number(fineRange.value)||0,maxFine));
+        termRange.value=String(Math.min(Number(termRange.value)||0,maxTerm));
+      }
+      fineRangeMax.textContent=`$${maxFine}`;
+      termRangeMax.textContent=String(maxTerm);
+      fineRangeValue.textContent=unknownFine ? '—' : `$${Number(fineRange.value)||0}`;
+      termRangeValue.textContent=String(Number(termRange.value)||0);
+    }
+
+    function penalty(l){
+      const f=l.fineMax===null?'штраф: не указан':`$${l.fineMax}`;
+      const t=l.termMax?`до ${l.termMax} сроков`:'без лишения свободы';
+      if(l.code==='7.3') return t;
+      if(l.mode==='or') return `${f} ИЛИ ${t}`;
+      if(l.fineMax===0) return t;
+      return `${t} + ${f}`;
+    }
+    async function copyLawToClipboard(law, button){
+      const value=`${articleLabel(law)} - ${law.title}`;
+      try{
+        try{
+          if(!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+          await navigator.clipboard.writeText(value);
+        }catch(clipboardError){
+          const textarea=document.createElement('textarea');
+          textarea.value=value;
+          textarea.setAttribute('readonly','');
+          textarea.style.position='fixed';
+          textarea.style.left='-9999px';
+          textarea.style.top='0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          let copied=false;
+          try{copied=document.execCommand('copy');}
+          finally{textarea.remove();}
+          if(!copied) throw clipboardError;
+        }
+        button.textContent='Скопировано';
+        button.classList.add('copied');
+      }catch(error){
+        button.textContent='Ошибка';
+      }
+      clearTimeout(button._copyTimeout);
+      button._copyTimeout=setTimeout(()=>{
+        if(button.isConnected){
+          button.textContent='Скопировать';
+          button.classList.remove('copied');
+        }
+      },1300);
+    }
+    function render(){
+      const q=document.getElementById('lawSearch').value.trim().toLowerCase();
+      const cat=categoryEl.value;
+      const openCategories=new Set([...listEl.querySelectorAll('.law-group.open')].map(group=>group.dataset.category));
+      const filtered=laws.filter(l=>(cat==='all'||l.category===cat)&&(!q||(''+l.code+' '+l.title+' '+l.text+' '+l.category).toLowerCase().includes(q)));
+      const visible=showFavoritesOnly?filtered.filter(l=>favoriteCodes.has(l.code)):filtered;
+      document.getElementById('countVisible').textContent=visible.length;
+      document.getElementById('countSelected').textContent=selected.size;
+      listEl.innerHTML='';
+      renderSectionNav();
+      if(!visible.length){
+        listEl.innerHTML=showFavoritesOnly
+          ?'<div class="empty">'+(favoriteCodes.size?'По запросу ничего не найдено в избранном.':'Пока нет избранных статей. Нажмите ★ в карточке закона, чтобы добавить его сюда.')+'</div>'
+          :'<div class="empty">Ничего не найдено по заданному запросу.</div>';
+        return;
+      }
+      const allCategories=[...new Set(laws.map(l=>l.category).filter(Boolean))];
+      const visibleCategories=showFavoritesOnly?['Избранные']:[...new Set(visible.map(l=>l.category))];
+      visibleCategories.forEach(category=>{
+        const items=showFavoritesOnly?visible:visible.filter(l=>l.category===category);
+        const categoryIndex=showFavoritesOnly?-1:allCategories.indexOf(category);
+        const group=document.createElement('section');
+        group.className='law-group';
+        group.id=showFavoritesOnly?'law-group-favorites':'law-group-'+categoryIndex;
+        group.dataset.category=showFavoritesOnly?'__favorites__':category;
+        const head=document.createElement('button');
+        head.type='button';
+        head.className='law-group-head';
+        const numMatch=String(items[0].code).match(/^([0-9]+)/);
+        const number=showFavoritesOnly?'★':(numMatch?numMatch[1]:String(categoryIndex+1).padStart(2,'0'));
+        head.innerHTML='<span class="group-number">'+escapeHtml(number)+'.</span><span class="group-title">'+escapeHtml(category)+'</span><span class="group-count">'+items.length+' пунктов</span><span class="group-toggle" aria-hidden="true"><i class="tg-plus">+</i><i class="tg-minus">−</i></span>';
+        const body=document.createElement('div');
+        body.className='law-group-body';
+        const inner=document.createElement('div');
+        inner.className='law-inner';
+        body.appendChild(inner);
+        head.addEventListener('click',()=>{
+          group.classList.toggle('open');
+          const navButton=document.querySelector('.section-nav-item[data-group-id="'+group.id+'"]');
+          if(navButton)navButton.classList.toggle('active',group.classList.contains('open'));
+          if(document.body.classList.contains('snow-active'))applySnowDust();
+        });
+        items.forEach(l=>{
+          const d=document.createElement('article');
+          d.className='article'+(selected.has(l.code)?' selected':'');
+          const badge=l.code.startsWith('2.')||l.code.startsWith('6.')||l.code.startsWith('7.')||l.code.startsWith('8.')||l.code.startsWith('11.')||l.code.startsWith('12.')?'Код':'Статья';
+          d.innerHTML='<div class="article-top"><span class="code">'+escapeHtml(articleLabel(l))+'</span><span class="badge">'+escapeHtml(badge)+'</span></div><div class="article-title">'+escapeHtml(l.title)+'</div><p class="article-text">'+escapeHtml(l.text)+'</p><div class="article-penalty">'+escapeHtml(penalty(l))+'</div>'+(l.special?'<div class="subtle" style="margin-top:6px">'+escapeHtml(l.special)+'</div>':'');
+          const copyButton=document.createElement('button');
+          copyButton.type='button';
+          copyButton.className='copy-law-btn';
+          copyButton.textContent='Скопировать';
+          copyButton.setAttribute('aria-label',`Скопировать закон ${articleLabel(l)} — ${l.title}`);
+          copyButton.addEventListener('click',event=>{
+            event.preventDefault();
+            event.stopPropagation();
+            copyLawToClipboard(l,copyButton);
+          });
+          const favoriteButton=document.createElement('button');
+          favoriteButton.type='button';
+          favoriteButton.className='favorite-btn'+(favoriteCodes.has(l.code)?' active':'');
+          favoriteButton.textContent=favoriteCodes.has(l.code)?'★':'☆';
+          favoriteButton.setAttribute('aria-label',favoriteCodes.has(l.code)?'Убрать из избранного':'Добавить в избранное');
+          favoriteButton.setAttribute('aria-pressed',favoriteCodes.has(l.code)?'true':'false');
+          favoriteButton.title=favoriteCodes.has(l.code)?'Убрать из избранного':'Добавить в избранное';
+          favoriteButton.addEventListener('click',event=>{
+            event.preventDefault();
+            event.stopPropagation();
+            toggleFavorite(l.code);
+          });
+          d.querySelector('.article-top').appendChild(favoriteButton);
+          d.querySelector('.article-top').appendChild(copyButton);
+          d.addEventListener('click',()=>toggle(l.code));
+          inner.appendChild(d);
+        });
+        group.appendChild(head);
+        group.appendChild(body);
+        if(q||showFavoritesOnly||openCategories.has(category))group.classList.add('open');
+        if(group.classList.contains('open'))head.querySelector('.group-toggle').textContent='−';
+        listEl.appendChild(group);
+      });
+      if(document.body.classList.contains('snow-active'))applySnowDust();
+    }
+    function toggle(code){selected.has(code)?selected.delete(code):selected.add(code);render();renderSelected();calc();}
+    function toggleFavorite(code){
+      if(favoriteCodes.has(code))favoriteCodes.delete(code);else favoriteCodes.add(code);
+      saveFavoriteCodes();
+      render();
+      showToast(favoriteCodes.has(code)?'Статья добавлена в избранное.':'Статья удалена из избранного.');
+    }
+    function renderSelected(){
+      selectedBox.innerHTML='';
+      if(!selected.size){selectedBox.innerHTML='<span class="subtle">Пока ничего не выбрано</span>';return}
+      [...selected].forEach(code=>{const b=document.createElement('button');b.className='chip';const law=laws.find(x=>x.code===code); b.textContent=law?articleLabel(law):code;b.title='Убрать';b.onclick=()=>toggle(code);selectedBox.appendChild(b)});
+    }
+    function calc(){
+      const items=laws.filter(l=>selected.has(l.code));
+      let fine=0, term=0, unknownFine=false; const notes=[];
+      items.forEach(l=>{
+        if(l.fineMax===null) unknownFine=true; else fine+=l.fineMax;
+        term+=l.termMax||0;
+        if(l.mode==='or') notes.push(`Ст. ${articleLabel(l)}: санкции альтернативные — одновременно штраф и арест применять нельзя по формулировке статьи.`);
+        if(l.special) notes.push(`Ст. ${articleLabel(l)}: ${l.special}`);
+      });
+      const cappedFine=Math.min(fine,750), cappedTerm=Math.min(term,60);
+      document.getElementById('maxFine').textContent=unknownFine?(fine?`${cappedFine}$*`:'—'):`${cappedFine}$`;
+      document.getElementById('maxTerm').textContent=cappedTerm;
+      syncRanges(cappedFine,cappedTerm,unknownFine,true);
+      const n=document.getElementById('specialNotice');
+      let msg=notes.slice(0,4).join(' '); if(notes.length>4) msg+=' …';
+      n.textContent=msg; n.style.display=msg?'block':'none';
+    }
+
+    document.getElementById('lawSearch').addEventListener('input',render); categoryEl.addEventListener('change',render);
+    document.getElementById('clearSelection').addEventListener('click',()=>{selected.clear();render();renderSelected();calc()});
+    document.getElementById('toForm').addEventListener('click',()=>{
+      document.getElementById('articlesInput').value=[...selected].map(code=>{const l=laws.find(x=>x.code===code); return l?articleLabel(l):code}).join(', ');
+      document.getElementById('fineInput').value=fineRange.disabled ? 0 : Number(fineRange.value)||0;
+      document.getElementById('termInput').value=Number(termRange.value)||0;
+      updatePreview();
+      document.getElementById('form').scrollIntoView({behavior:'smooth'});
+    });
+
+    function moscowIssuedDate(){
+      const now=new Date();
+      const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+      const get=(type)=>parts.find(p=>p.type===type)?.value||'';
+      return {year:1918,month:get('month'),day:get('day')};
+    }
+    function issueDateISO(){const d=moscowIssuedDate(); return `1918-${d.month}-${d.day}`;}
+    function fmtDate(s){if(!s)return '00.00.1918'; const [y,m,d]=s.split('-'); return `${d}.${m}.${y}`}
+    function addDays(s,n){const p=s.split('-').map(Number);const date=new Date(Date.UTC(p[0],p[1]-1,p[2]));date.setUTCDate(date.getUTCDate()+n);return date.toISOString().slice(0,10)}
+    function syncIssueDate(){
+      const el=document.getElementById('issueDate');
+      if(el){el.value=issueDateISO(); el.title=`Автоматически: ${fmtDate(el.value)} по московской дате`;}
+    }
+    /*
+      ===== НАСТРОЙКА ШАБЛОНА ШТРАФНОГО БЛАНКА =====
+      Шаблон можно менять через кнопку «Настроить шаблон» в разделе бланка.
+      Значения в фигурных скобках заменяются данными формы. Ключи ниже также
+      можно использовать в собственном тексте: citizen, passport, articles,
+      fine, term, department, rank, officer, issueDate, dueDate,
+      issueDateISO, dueDateISO, citizenPassport.
+    */
+    const FINE_TEMPLATE_STORAGE_KEY='departmenthelper_fine_template_v1';
+    const DEFAULT_FINE_TEMPLATE=[
+      'Гражданин: {citizen} №{passport}',
+      'Обвиняется в нарушении статей: {articles}',
+      'Приговорен к тюремному заключению в {term} сроков и штрафу ${fine}.',
+      'Приговор был приведен к исполнению в {department}.',
+      'Штраф обязан выплатить до {dueDate} (3 дня) в {department}.',
+      'В случае не оплаты штрафа подлежит подачи в розыск и аресту.',
+      'Штраф выписал {rank} {department} {officer}.',
+      '',
+      '{citizen} {passport} до {dueDate} - НЕ ОПЛАЧЕН'
+    ].join('\n');
+    function loadFineTemplate(){
+      try{
+        const saved=localStorage.getItem(FINE_TEMPLATE_STORAGE_KEY);
+        return saved&&saved.trim()?saved:DEFAULT_FINE_TEMPLATE;
+      }catch(error){return DEFAULT_FINE_TEMPLATE;}
+    }
+    let fineTemplate=loadFineTemplate();
+
+    function buildText(){
+      const citizen=document.getElementById('citizenName').value.trim()||'Имя Фамилия';
+      const passport=document.getElementById('passport').value.trim()||'паспорта';
+      const officer=document.getElementById('officerName').value.trim()||'Имя Фамилия';
+      const department=document.getElementById('department').value||'Полицейский департамент Сен-Дени';
+      const rank=document.getElementById('rank').value.trim()||'сержант';
+      const issue=issueDateISO();
+      const due=addDays(issue,3);
+      const articles=document.getElementById('articlesInput').value.trim()||'номера статей';
+      const fine=document.getElementById('fineInput').value||'0';
+      const term=document.getElementById('termInput').value||'0';
+      const values={
+        citizen,
+        passport,
+        citizenPassport:`${citizen} №${passport}`,
+        articles,
+        fine,
+        term,
+        department,
+        rank,
+        officer,
+        issueDate:fmtDate(issue),
+        dueDate:fmtDate(due),
+        issueDateISO:issue,
+        dueDateISO:due
+      };
+      return fineTemplate.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g,(placeholder,key)=>
+        Object.prototype.hasOwnProperty.call(values,key)?String(values[key]):placeholder
+      );
+    }
+    function updatePreview(){const t=buildText();document.getElementById('previewText').textContent=t;document.getElementById('printText').textContent=t}
+
+    const fineTemplateInput=document.getElementById('fineTemplateInput');
+    const fineTemplateEditor=document.getElementById('fineTemplateEditor');
+    const toggleFineTemplateButton=document.getElementById('toggleFineTemplate');
+    fineTemplateInput.value=fineTemplate;
+    toggleFineTemplateButton.addEventListener('click',()=>{
+      const willOpen=fineTemplateEditor.hidden;
+      fineTemplateEditor.hidden=!willOpen;
+      toggleFineTemplateButton.setAttribute('aria-expanded',willOpen?'true':'false');
+      toggleFineTemplateButton.textContent=willOpen?'Скрыть настройки':'Настроить шаблон';
+      if(willOpen)fineTemplateInput.focus();
+    });
+    document.getElementById('saveFineTemplate').addEventListener('click',()=>{
+      const nextTemplate=fineTemplateInput.value;
+      if(!nextTemplate.trim()){
+        showToast('Шаблон не может быть пустым.');
+        fineTemplateInput.focus();
+        return;
+      }
+      fineTemplate=nextTemplate;
+      let persisted=true;
+      try{localStorage.setItem(FINE_TEMPLATE_STORAGE_KEY,fineTemplate);}
+      catch(error){persisted=false;}
+      updatePreview();
+      document.getElementById('fineTemplateStatus').textContent=persisted?'Шаблон сохранён в этом браузере.':'Применено до закрытия страницы; браузер не разрешил сохранить шаблон.';
+      showToast(persisted?'Шаблон сохранён и применён.':'Шаблон применён только до закрытия страницы.');
+    });
+    document.getElementById('resetFineTemplate').addEventListener('click',()=>{
+      if(!confirm('Вернуть стандартный шаблон штрафного бланка? Ваш текущий шаблон будет заменён.'))return;
+      fineTemplate=DEFAULT_FINE_TEMPLATE;
+      fineTemplateInput.value=DEFAULT_FINE_TEMPLATE;
+      let persisted=true;
+      try{localStorage.setItem(FINE_TEMPLATE_STORAGE_KEY,DEFAULT_FINE_TEMPLATE);}
+      catch(error){persisted=false;}
+      document.getElementById('fineTemplateStatus').textContent=persisted?'Используется стандартный шаблон.':'Стандартный шаблон применён только до закрытия страницы.';
+      updatePreview();
+      showToast('Стандартный шаблон восстановлен.');
+    });
+
+    function caseText(entry){
+      return [
+        `Гражданин: ${entry.citizen}${entry.passport?' №'+entry.passport:''}`,
+        `Статьи: ${entry.articles}`,
+        `Наказание: ${entry.term} сроков, штраф $${entry.fine}`,
+        `Дата выписки: ${entry.issueDate?(typeof fmtDate==='function'?fmtDate(entry.issueDate):entry.issueDate):'не указана'}`,
+        `Департамент: ${entry.department}`,
+        `Сотрудник: ${entry.rank} ${entry.officer}`
+      ].join('\n');
+    }
+    async function copyTextValue(value){
+      try{
+        if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);return true;}
+      }catch(error){}
+      const textarea=document.createElement('textarea');
+      textarea.value=value;textarea.setAttribute('readonly','');
+      textarea.style.position='fixed';textarea.style.left='-9999px';
+      document.body.appendChild(textarea);textarea.focus();textarea.select();
+      let copied=false;
+      try{copied=document.execCommand('copy');}catch(error){}
+      textarea.remove();
+      return copied;
+    }
+    function addCurrentCase(){
+      const citizen=document.getElementById('citizenName').value.trim();
+      const articles=document.getElementById('articlesInput').value.trim();
+      if(!citizen){showToast('Укажите имя и фамилию обвиняемого.');document.getElementById('citizenName').focus();return;}
+      if(!articles){showToast('Укажите статьи обвинения.');document.getElementById('articlesInput').focus();return;}
+      const entry={
+        id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),
+        savedAt:new Date().toISOString(),
+        citizen,
+        passport:document.getElementById('passport').value.trim(),
+        officer:document.getElementById('officerName').value.trim()||'Не указан',
+        rank:document.getElementById('rank').value.trim()||'Сотрудник',
+        department:document.getElementById('department').value||'Не указан',
+        issueDate:document.getElementById('issueDate').value||issueDateISO(),
+        articles,
+        fine:Math.max(0,Number(document.getElementById('fineInput').value)||0),
+        term:Math.max(0,Number(document.getElementById('termInput').value)||0)
+      };
+      savedCases.unshift(entry);
+      saveCases();
+      renderCases();
+      showToast('Дело сохранено в разделе «Мои дела».');
+      const button=document.getElementById('addToCasesBtn');
+      const previous=button.textContent;
+      button.textContent='Добавлено';
+      setTimeout(()=>{if(button.isConnected)button.textContent=previous;},1300);
+    }
+    function renderCases(){
+      const list=document.getElementById('caseList');
+      const count=document.getElementById('caseCount');
+      if(!list||!count)return;
+      count.textContent=savedCases.length;
+      list.innerHTML='';
+      if(!savedCases.length){
+        list.innerHTML='<div class="case-empty">Пока нет сохранённых дел.<br>Заполните штрафной бланк и нажмите «В мои дела».</div>';
+        return;
+      }
+      savedCases.forEach(entry=>{
+        const card=document.createElement('article');
+        card.className='case-card';
+        let savedAt='Дата сохранения не указана';
+        if(entry.savedAt){const date=new Date(entry.savedAt);if(!Number.isNaN(date.getTime()))savedAt=date.toLocaleString('ru-RU');}
+        const passport=entry.passport?` · паспорт ${entry.passport}`:'';
+        card.innerHTML=`
+          <div class="case-card-head">
+            <div><div class="case-person">${escapeHtml(entry.citizen||'Без имени')}${escapeHtml(passport)}</div><div class="case-date">Добавлено: ${escapeHtml(savedAt)}</div></div>
+          </div>
+          <div class="case-details">
+            <div><strong>Статьи обвинения</strong><br>${escapeHtml(entry.articles||'Не указаны')}</div>
+            <div><strong>Назначенное наказание</strong><br><span class="case-penalty">${Number(entry.term)||0} сроков · $${Number(entry.fine)||0} штрафа</span></div>
+            <div><strong>Департамент</strong><br>${escapeHtml(entry.department||'Не указан')}</div>
+            <div><strong>Сотрудник</strong><br>${escapeHtml([entry.rank,entry.officer].filter(Boolean).join(' ')||'Не указан')}</div>
+            <div><strong>Дата выписки</strong><br>${escapeHtml(entry.issueDate?fmtDate(entry.issueDate):'Не указана')}</div>
+          </div>`;
+        const actions=document.createElement('div');
+        actions.className='case-actions';
+        const copyButton=document.createElement('button');
+        copyButton.type='button';copyButton.className='case-action';copyButton.textContent='Скопировать дело';
+        copyButton.addEventListener('click',async()=>{
+          const ok=await copyTextValue(caseText(entry));
+          copyButton.textContent=ok?'Скопировано':'Не удалось скопировать';
+          setTimeout(()=>{if(copyButton.isConnected)copyButton.textContent='Скопировать дело';},1300);
+        });
+        const deleteButton=document.createElement('button');
+        deleteButton.type='button';deleteButton.className='case-action delete';deleteButton.textContent='Удалить';
+        deleteButton.addEventListener('click',()=>{
+          if(!confirm(`Удалить дело: ${entry.citizen||'Без имени'}?`))return;
+          savedCases=savedCases.filter(item=>item.id!==entry.id);
+          saveCases();renderCases();
+        });
+        actions.append(copyButton,deleteButton);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }
+    document.getElementById('addToCasesBtn').addEventListener('click',addCurrentCase);
+    fineRange.addEventListener('input',()=>{document.getElementById('fineInput').value=Number(fineRange.value)||0;fineRangeValue.textContent=fineRange.disabled?'—':`$${Number(fineRange.value)||0}`;updatePreview()});
+    termRange.addEventListener('input',()=>{document.getElementById('termInput').value=Number(termRange.value)||0;termRangeValue.textContent=String(Number(termRange.value)||0);updatePreview()});
+    document.getElementById('fineInput').addEventListener('input',()=>{const max=Number(fineRange.max)||0;const raw=Math.max(0,Number(document.getElementById('fineInput').value)||0);const v=fineRange.dataset.unknownFine==='1'?raw:Math.min(raw,max);fineRange.value=String(v);fineRangeValue.textContent=fineRange.disabled?'—':`$${v}`;});
+    document.getElementById('termInput').addEventListener('input',()=>{const max=Number(termRange.max)||0;const v=Math.max(0,Math.min(Number(document.getElementById('termInput').value)||0,max));termRange.value=String(v);termRangeValue.textContent=String(v);});
+    document.querySelectorAll('.field').forEach(el=>el.addEventListener('input',updatePreview)); document.getElementById('department').addEventListener('change',updatePreview);
+    document.getElementById('copyBtn').addEventListener('click',async()=>{const t=buildText();try{await navigator.clipboard.writeText(t);const b=document.getElementById('copyBtn'),old=b.textContent;b.textContent='Скопировано';setTimeout(()=>b.textContent=old,1200)}catch(e){alert('Не удалось скопировать автоматически. Выделите текст и скопируйте его вручную.')}});
+    document.getElementById('resetForm').addEventListener('click',()=>{
+      document.querySelectorAll('#form .field').forEach(el=>{
+        if(el.id==='department')el.selectedIndex=0;
+        else if(el.id==='rank')el.value='сержант';
+        else if(el.id==='issueDate'){}
+        else if(el.type==='number')el.value='0';
+        else el.value='';
+      });
+      fineRange.value='0'; termRange.value='0';
+      fineRangeValue.textContent=fineRange.disabled?'—':'$0';
+      termRangeValue.textContent='0';
+      syncIssueDate(); updatePreview();
+    });
+
+    const lawEditor=document.getElementById('lawEditor');
+    const editorList=document.getElementById('editorList');
+    let editorDraft=[];
+
+    function openLawEditor(){
+      editorDraft=laws.map(x=>({...x}));
+      renderEditor();
+      lawEditor.classList.add('open');
+      lawEditor.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function closeLawEditor(){
+      lawEditor.classList.remove('open');
+      lawEditor.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+    function renderEditor(){
+      editorList.innerHTML='';
+      if(!editorDraft.length){editorList.innerHTML='<div class="editor-empty">Свод пуст. Добавьте первую статью.</div>';return}
+      editorDraft.forEach((l,i)=>{
+        const row=document.createElement('div'); row.className='law-edit';
+        row.innerHTML=`
+          <div class="law-edit-grid">
+            <div><label>Номер</label><input class="field ed-code" value="${escapeHtml(l.code)}" placeholder="2.1"></div>
+            <div><label>Категория статьи</label><select class="field ed-legal-category"><option value="i" ${l.legalCategory==='i'?'selected':''}>(i) — административное правонарушение</option><option value="m" ${l.legalCategory==='m'?'selected':''}>(m) — проступок</option><option value="f" ${l.legalCategory==='f'?'selected':''}>(f) — уголовное преступление</option></select></div>
+            <div><label>Раздел</label><input class="field ed-category" value="${escapeHtml(l.category)}" placeholder="Мелкие правонарушения"></div>
+            <div><label>Название</label><input class="field ed-title" value="${escapeHtml(l.title)}" placeholder="Название статьи"></div>
+            <div class="wide"><label>Текст / описание</label><textarea class="field ed-text" rows="3" placeholder="Формулировка статьи">${escapeHtml(l.text)}</textarea></div>
+            <div><label>Макс. штраф ($)</label><input class="field ed-fine" type="number" min="0" step="1" value="${l.fineMax===null?'':l.fineMax}" placeholder="Не указан"></div>
+            <div><label>Макс. сроков</label><input class="field ed-term" type="number" min="0" step="1" value="${Number(l.termMax)||0}"></div>
+            <div><label>Тип наказания</label><select class="field ed-mode"><option value="and" ${l.mode==='and'?'selected':''}>Штраф И срок</option><option value="or" ${l.mode==='or'?'selected':''}>Штраф ИЛИ арест</option></select></div>
+            <div><label>Мин. штраф ($)</label><input class="field ed-finemin" type="number" min="0" step="1" value="${l.fineMin==null?'':l.fineMin}" placeholder="Не указан"></div>
+            <div class="wide"><label>Особые примечания</label><input class="field ed-special" value="${escapeHtml(l.special||'')}" placeholder="Конфискация, компенсация, особые условия…"></div>
+          </div>
+          <div class="actions" style="margin-top:10px"><button class="delete-law" data-index="${i}">Удалить статью</button></div>`;
+        editorList.appendChild(row);
+
+        const bind=(selector,fn)=>row.querySelector(selector).addEventListener('input',fn);
+        bind('.ed-code',e=>editorDraft[i].code=e.target.value.trim());
+        bind('.ed-category',e=>editorDraft[i].category=e.target.value.trim());
+        row.querySelector('.ed-legal-category').addEventListener('change',e=>editorDraft[i].legalCategory=e.target.value);
+        bind('.ed-title',e=>editorDraft[i].title=e.target.value.trim());
+        bind('.ed-text',e=>editorDraft[i].text=e.target.value);
+        bind('.ed-fine',e=>editorDraft[i].fineMax=e.target.value===''?null:Math.max(0,Number(e.target.value)||0));
+        bind('.ed-term',e=>editorDraft[i].termMax=Math.max(0,Number(e.target.value)||0));
+        bind('.ed-finemin',e=>editorDraft[i].fineMin=e.target.value===''?null:Math.max(0,Number(e.target.value)||0));
+        bind('.ed-special',e=>editorDraft[i].special=e.target.value);
+        row.querySelector('.ed-mode').addEventListener('change',e=>editorDraft[i].mode=e.target.value);
+        row.querySelector('.delete-law').addEventListener('click',()=>{editorDraft.splice(i,1);renderEditor();});
+      });
+    }
+    function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
+    function saveEditorDraft(){
+      const seen=new Set();
+      for(const l of editorDraft){
+        l.code=String(l.code||'').trim(); l.category=String(l.category||'').trim()||'Общие положения'; l.legalCategory=VALID_LEGAL_CATEGORIES.has(l.legalCategory)?l.legalCategory:inferLegalCategory(l.code); l.title=String(l.title||'').trim()||'Новая статья';
+        l.text=String(l.text||'').trim(); l.termMax=Math.max(0,Number(l.termMax)||0); l.mode=l.mode==='or'?'or':'and';
+        l.fineMax=(l.fineMax===null||l.fineMax===''||Number.isNaN(Number(l.fineMax)))?null:Math.max(0,Number(l.fineMax)||0);
+        l.fineMin=(l.fineMin===null||l.fineMin===''||Number.isNaN(Number(l.fineMin)))?null:Math.max(0,Number(l.fineMin)||0);
+        if(!l.code) {alert('У каждой статьи должен быть номер.');return;}
+        if(seen.has(l.code)){alert(`Повторяющийся номер статьи: ${l.code}`);return;}
+        seen.add(l.code);
+      }
+      laws=editorDraft.map(normalizeLaw); saveLaws();
+      favoriteCodes=new Set([...favoriteCodes].filter(code=>laws.some(law=>law.code===code)));
+      saveFavoriteCodes();
+      selected.clear(); refreshCategories(); render(); renderSelected(); calc(); updatePreview(); closeLawEditor();
+    }
+    document.getElementById('openLawEditor').addEventListener('click',openLawEditor);
+    document.getElementById('closeLawEditor').addEventListener('click',closeLawEditor);
+    document.getElementById('saveLawsBtn').addEventListener('click',saveEditorDraft);
+    document.getElementById('addLawBtn').addEventListener('click',()=>{
+      editorDraft.push(normalizeLaw({code:`новая-${editorDraft.length+1}`,category:'Новый раздел',legalCategory:'m',title:'Новая статья',text:'',fineMax:null,termMax:0,mode:'and',fineMin:null,special:''}));
+      renderEditor(); editorList.lastElementChild?.scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('resetLawsBtn').addEventListener('click',()=>{
+      if(!confirm('Вернуть исходный Свод и удалить все сохранённые изменения?')) return;
+      editorDraft=defaultLaws.map(x=>({...x})); renderEditor();
+    });
+    lawEditor.addEventListener('click',e=>{if(e.target===lawEditor)closeLawEditor();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lawEditor.classList.contains('open'))closeLawEditor();});
+
+    function exportLawBook(){
+      const payload={format:'departmenthelper-lawbook',version:1,exportedAt:new Date().toISOString(),laws:laws.map(l=>normalizeLaw(l))};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='svod-zakonov-'+new Date().toISOString().slice(0,10)+'.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    async function importLawBook(file){
+      if(!file)return;
+      if(file.size>2*1024*1024){alert('Файл слишком большой. Максимальный размер JSON — 2 МБ.');return;}
+      try{
+        const data=JSON.parse(await file.text());
+        const rows=Array.isArray(data)?data:(data&&Array.isArray(data.laws)?data.laws:null);
+        if(!rows)throw new Error('В JSON не найден массив статей. Ожидается массив или объект с полем "laws".');
+        if(!rows.length)throw new Error('В файле нет статей. Пустой Свод не был импортирован.');
+        if(rows.length>500)throw new Error('Слишком много статей. Максимум — 500.');
+        const imported=rows.map((row,index)=>{
+          if(!row||typeof row!=='object'||Array.isArray(row))throw new Error('Некорректная запись статьи №'+(index+1)+'.');
+          return normalizeLaw(row);
+        });
+        const seen=new Set();
+        for(const law of imported){
+          if(!law.code)throw new Error('У каждой статьи должен быть заполнен номер.');
+          if(seen.has(law.code))throw new Error('Повторяется номер статьи: '+law.code);
+          seen.add(law.code);
+        }
+        if(!confirm('Импортировать '+imported.length+' статей? Текущий Свод на этом устройстве будет заменён импортированным.'))return;
+        laws=imported;
+        saveLaws();
+        favoriteCodes=new Set([...favoriteCodes].filter(code=>laws.some(law=>law.code===code)));
+        saveFavoriteCodes();
+        selected.clear();
+        refreshCategories();
+        render();
+        renderSelected();
+        calc();
+        updatePreview();
+        if(lawEditor.classList.contains('open')){
+          editorDraft=laws.map(l=>({...l}));
+          renderEditor();
+        }
+        alert('Свод законов успешно импортирован.');
+      }catch(error){
+        alert('Не удалось импортировать Свод: '+(error&&error.message?error.message:'проверьте JSON-файл.'));
+      }
+    }
+    const lawImportInput=document.getElementById('lawImportFile');
+    document.getElementById('exportLawsBtn').addEventListener('click',exportLawBook);
+    document.getElementById('importLawsBtn').addEventListener('click',()=>lawImportInput.click());
+    lawImportInput.addEventListener('change',async event=>{
+      const file=event.target.files&&event.target.files[0];
+      await importLawBook(file);
+      event.target.value='';
+    });
+    document.getElementById('expandAllBtn').addEventListener('click',()=>{
+      listEl.querySelectorAll('.law-group').forEach(group=>{
+        group.classList.add('open');
+        const sign=group.querySelector('.group-toggle');if(sign)sign.textContent='−';
+      });
+      document.querySelectorAll('.section-nav-item').forEach(item=>item.classList.remove('active'));
+      if(document.body.classList.contains('snow-active'))applySnowDust();
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click',()=>{
+      listEl.querySelectorAll('.law-group').forEach(group=>{
+        group.classList.remove('open');
+        const sign=group.querySelector('.group-toggle');if(sign)sign.textContent='+';
+      });
+      document.querySelectorAll('.section-nav-item').forEach(item=>item.classList.remove('active'));
+    });
+
+    let snowEnabled=false;
+    let snowWind=false;
+    const snowCanvas=document.getElementById('snowCanvas');
+    const snowContext=snowCanvas.getContext('2d');
+    let snowflakes=[];
+    let snowFrame=0;
+    let windStarted=0;
+    function resizeSnowCanvas(){
+      const ratio=Math.min(window.devicePixelRatio||1,2);
+      snowCanvas.width=Math.round(window.innerWidth*ratio);
+      snowCanvas.height=Math.round(window.innerHeight*ratio);
+      snowCanvas.style.width=window.innerWidth+'px';
+      snowCanvas.style.height=window.innerHeight+'px';
+      snowContext.setTransform(ratio,0,0,ratio,0,0);
+    }
+    function applySnowDust(){
+      document.querySelectorAll('.law-group-head,.card-head,.btn,.topbar-button').forEach(element=>element.classList.add('snow-dusted'));
+    }
+    function clearSnowDust(){
+      document.querySelectorAll('.snow-dusted').forEach(element=>element.classList.remove('snow-dusted'));
+    }
+    function finishSnow(){
+      if(snowFrame)cancelAnimationFrame(snowFrame);
+      snowFrame=0;snowEnabled=false;snowWind=false;snowflakes=[];
+      snowContext.clearRect(0,0,window.innerWidth,window.innerHeight);
+      document.body.classList.remove('snow-active','snow-blowing');
+      clearSnowDust();
+      const button=document.getElementById('snowToggle');
+      button.textContent='СНЕГ: ВЫКЛ';
+      button.setAttribute('aria-pressed','false');
+    }
+    function drawSnow(){
+      const width=window.innerWidth,height=window.innerHeight;
+      snowContext.clearRect(0,0,width,height);
+      const elapsed=snowWind?Date.now()-windStarted:0;
+      snowflakes.forEach(flake=>{
+        if(snowWind){
+          const power=1+Math.min(elapsed/700,2.5);
+          flake.x+=7+power*flake.radius*2.8;
+          flake.y-=1+power*flake.speed*.9;
+          flake.alpha=Math.max(0,flake.alpha-.012);
+        }else{
+          flake.x+=flake.drift+Math.sin((flake.y+flake.phase)/42)*.42;
+          flake.y+=flake.speed;
+          if(flake.y>height+8){flake.y=-8;flake.x=Math.random()*width;}
+          if(flake.x<-8)flake.x=width+8;
+          if(flake.x>width+8)flake.x=-8;
+        }
+        snowContext.beginPath();
+        snowContext.arc(flake.x,flake.y,flake.radius,0,Math.PI*2);
+        snowContext.fillStyle='rgba(245,248,255,'+flake.alpha+')';
+        snowContext.fill();
+      });
+      if(snowWind&&elapsed>950){finishSnow();return;}
+      snowFrame=requestAnimationFrame(drawSnow);
+    }
+    function startSnow(){
+      resizeSnowCanvas();
+      snowflakes=Array.from({length:Math.max(75,Math.min(180,Math.round(window.innerWidth/8)))},()=>({
+        x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+        radius:.7+Math.random()*2.2,speed:.65+Math.random()*1.8,
+        drift:-.45+Math.random()*.9,phase:Math.random()*100,alpha:.28+Math.random()*.62
+      }));
+      snowEnabled=true;snowWind=false;
+      document.body.classList.add('snow-active');
+      applySnowDust();
+      const button=document.getElementById('snowToggle');
+      button.textContent='СДУТЬ СНЕГ';
+      button.setAttribute('aria-pressed','true');
+      if(snowFrame)cancelAnimationFrame(snowFrame);
+      snowFrame=requestAnimationFrame(drawSnow);
+    }
+    function blowSnowAway(){
+      if(!snowEnabled||snowWind)return;
+      snowWind=true;windStarted=Date.now();
+      document.body.classList.add('snow-blowing');
+      document.getElementById('snowToggle').textContent='ВЕТЕР СДУВАЕТ СНЕГ…';
+    }
+    document.getElementById('snowToggle').addEventListener('click',()=>{
+      if(!snowEnabled)startSnow();else blowSnowAway();
+    });
+    window.addEventListener('resize',()=>{if(snowEnabled)resizeSnowCanvas();});
+
+    /* ===== МАСТЕР «БЫСТРОЕ ЗАПОЛНЕНИЕ» ===== */
+    (function initQuickFill(){
+      const modal=document.getElementById('quickFillModal');
+      const body=document.getElementById('quickFillBody');
+      const openButton=document.getElementById('openQuickFill');
+      const closeButton=document.getElementById('quickFillClose');
+      const backButton=document.getElementById('quickFillBack');
+      const nextButton=document.getElementById('quickFillNext');
+      const restartButton=document.getElementById('quickFillRestart');
+      const progressRing=document.getElementById('quickFillProgressRing');
+      const progressPercent=document.getElementById('quickFillProgressPercent');
+      const stepsHost=document.getElementById('quickFillSteps');
+      const storageKey='departmenthelper_quick_fill_draft_v1';
+      const departmentSelect=document.getElementById('department');
+      let draft={step:1,view:'categories',category:'',search:'',codes:[],citizen:'',passport:'',officer:'',department:departmentSelect.value,rank:document.getElementById('rank').value||'сержант',fine:0,term:0};
+      let isOpen=false;
+
+      try{
+        const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+        if(saved&&typeof saved==='object'){
+          draft={...draft,...saved};
+          draft.codes=Array.isArray(draft.codes)?draft.codes.map(String).filter(code=>laws.some(law=>law.code===code)):[];
+          draft.step=Math.max(1,Math.min(4,Number(draft.step)||1));
+          if(!['categories','articles'].includes(draft.view))draft.view='categories';
+          if(!Array.from(departmentSelect.options).some(option=>option.value===String(draft.department||'')))draft.department=departmentSelect.value;
+        }
+      }catch(error){}
+
+      function persist(){
+        try{localStorage.setItem(storageKey,JSON.stringify(draft));}
+        catch(error){/* мастер остаётся работоспособным до закрытия страницы */}
+      }
+      function qfSelectedLaws(){return draft.codes.map(code=>laws.find(law=>law.code===code)).filter(Boolean)}
+      function qfTermWord(value){
+        const n=Math.abs(Math.floor(Number(value)||0));
+        const lastTwo=n%100,last=n%10;
+        if(lastTwo>=11&&lastTwo<=14)return 'сроков';
+        if(last===1)return 'срок';
+        if(last>=2&&last<=4)return 'срока';
+        return 'сроков';
+      }
+      function qfLimits(){
+        const chosen=qfSelectedLaws();
+        let fine=0,term=0,unknownFine=false;
+        chosen.forEach(law=>{if(law.fineMax===null)unknownFine=true;else fine+=law.fineMax;term+=law.termMax||0;});
+        return {fine:Math.min(fine,750),term:Math.min(term,60),unknownFine,notes:chosen.flatMap(law=>[
+          ...(law.mode==='or'?[`Ст. ${articleLabel(law)} содержит альтернативную санкцию: одновременно применять штраф и арест нельзя.`]:[]),
+          ...(law.special?[`Ст. ${articleLabel(law)}: ${law.special}`]:[])
+        ])};
+      }
+      function qfStepHeader(title,description){return `<h3 class="quick-fill-step-title">${escapeHtml(title)}</h3><p class="quick-fill-step-description">${escapeHtml(description)}</p>`}
+      function qfSelectedMarkup(){
+        const chosen=qfSelectedLaws();
+        return `<section class="qf-selected-panel"><div class="qf-selected-head"><span>Выбранные статьи</span><span>${chosen.length}</span></div>${chosen.length?`<div class="qf-selected-list">${chosen.map(law=>`<span class="qf-selected-chip">${escapeHtml(articleLabel(law))}<button type="button" data-qf-remove="${escapeHtml(law.code)}" aria-label="Удалить ${escapeHtml(articleLabel(law))}">×</button></span>`).join('')}</div>`:'<div class="qf-hint">Пока не выбрано ни одной статьи.</div>'}</section>`;
+      }
+      function qfRenderCategories(){
+        const categories=[...new Set(laws.map(law=>law.category).filter(Boolean))];
+        const query=String(draft.search||'').trim().toLowerCase();
+        const filtered=categories.filter(category=>!query||laws.some(law=>law.category===category&&(`${law.code} ${law.title} ${law.text} ${law.category}`).toLowerCase().includes(query)));
+        const favoriteCount=laws.filter(law=>favoriteCodes.has(law.code)).length;
+        const favoriteCard=favoriteCount?[{name:'Избранные статьи',value:'__favorites__',count:favoriteCount,number:'★'}]:[];
+        const categoryCards=filtered.map((category,index)=>{
+          const first=laws.find(law=>law.category===category);
+          const match=first?String(first.code).match(/^([0-9]+)/):null;
+          // Mirrors the main page section navigation: number is derived from the first article in the chapter.
+          const number=match?match[1]:String(index+1).padStart(2,'0');
+          return {name:category,value:category,count:laws.filter(law=>law.category===category).length,number:number+'.'};
+        });
+        const cards=favoriteCard.concat(categoryCards);
+        body.innerHTML=qfStepHeader('Выберите главу законов','Выберите главу, затем отмечайте статьи одним нажатием. Можно добавить законы из нескольких глав.')+
+          `<input class="qf-search" id="qfCategorySearch" type="search" value="${escapeHtml(draft.search)}" placeholder="Поиск по своду законов…" aria-label="Поиск категорий и законов">`+
+          `<div class="qf-category-grid">${cards.length?cards.map(card=>`<button type="button" class="qf-category-card" data-qf-category="${escapeHtml(card.value)}"><span class="qf-category-number">${escapeHtml(card.number)}</span><span style="min-width:0;flex:1"><strong>${escapeHtml(card.name)}</strong><small>${card.value==='__favorites__'?'Часто используемые законы':'Статей в разделе'}</small></span><span class="qf-category-count">${card.count}</span></button>`).join(''):'<div class="qf-empty">Ничего не найдено. Попробуйте другое название или номер статьи.</div>'}</div>`+qfSelectedMarkup();
+        const search=body.querySelector('#qfCategorySearch');
+        search.addEventListener('input',()=>{
+          const cursor=search.selectionStart;
+          draft.search=search.value;persist();qfRenderCategories();
+          const nextSearch=body.querySelector('#qfCategorySearch');
+          nextSearch?.focus();if(nextSearch)nextSearch.setSelectionRange(cursor,cursor);
+        });
+        body.querySelectorAll('[data-qf-category]').forEach(button=>button.addEventListener('click',()=>{
+          draft.category=button.dataset.qfCategory;draft.view='articles';draft.search='';persist();qfRender();
+        }));
+        body.querySelectorAll('[data-qf-remove]').forEach(button=>button.addEventListener('click',()=>{
+          draft.codes=draft.codes.filter(code=>code!==button.dataset.qfRemove);persist();qfRenderCategories();qfUpdateButtons();
+        }));
+      }
+      function qfRenderArticles(){
+        const category=draft.category;
+        const query=String(draft.search||'').trim().toLowerCase();
+        const source=category==='__favorites__'?laws.filter(law=>favoriteCodes.has(law.code)):laws.filter(law=>law.category===category);
+        const filtered=source.filter(law=>!query||(`${law.code} ${articleLabel(law)} ${law.title} ${law.text}`).toLowerCase().includes(query));
+        const categoryName=category==='__favorites__'?'Избранные статьи':category;
+        body.innerHTML=qfStepHeader('Отметьте нужные статьи','Нажмите на строку закона, чтобы выбрать или снять выбор. Выбор сохраняется при переходе между главами.')+
+          `<div class="qf-law-toolbar"><button type="button" class="qf-back-categories" id="qfBackCategories">← Все главы</button><span class="qf-current-category">${escapeHtml(categoryName)}</span></div>`+
+          `<input class="qf-search" id="qfArticleSearch" type="search" value="${escapeHtml(draft.search)}" placeholder="Поиск по номеру или названию статьи…" aria-label="Поиск статьи">`+
+          `<div class="qf-law-list" aria-label="Список законов">${filtered.length?filtered.map(law=>{
+            const selectedNow=draft.codes.includes(law.code);
+            const description=[law.text||'Описание отсутствует.',law.special||''].filter(Boolean).join(' ');
+            return `<button type="button" class="qf-law-card${selectedNow?' selected':''}" data-qf-toggle="${escapeHtml(law.code)}" title="${escapeHtml(description)}" aria-pressed="${selectedNow?'true':'false'}"><span class="qf-law-code">${escapeHtml(articleLabel(law))}</span><span class="qf-law-title">${escapeHtml(law.title)}</span><span class="qf-law-penalty">${escapeHtml(penalty(law))}</span><span class="qf-law-check" aria-hidden="true">✓</span></button>`;
+          }).join(''):'<div class="qf-empty">В этой главе ничего не найдено.</div>'}</div>`+
+          qfSelectedMarkup();
+        body.querySelector('#qfBackCategories').addEventListener('click',()=>{draft.view='categories';draft.category='';draft.search='';persist();qfRender();});
+        const search=body.querySelector('#qfArticleSearch');
+        search.addEventListener('input',()=>{
+          const cursor=search.selectionStart;
+          const scrollTop=body.querySelector('.qf-law-list')?.scrollTop||0;
+          draft.search=search.value;persist();qfRenderArticles();
+          const nextSearch=body.querySelector('#qfArticleSearch');
+          nextSearch?.focus();if(nextSearch)nextSearch.setSelectionRange(cursor,cursor);
+          const nextList=body.querySelector('.qf-law-list');if(nextList)nextList.scrollTop=scrollTop;
+        });
+        body.querySelectorAll('[data-qf-toggle]').forEach(row=>row.addEventListener('click',()=>{
+          const code=row.dataset.qfToggle;
+          const scrollTop=body.querySelector('.qf-law-list')?.scrollTop||0;
+          draft.codes=draft.codes.includes(code)?draft.codes.filter(item=>item!==code):[...draft.codes,code];
+          persist();qfRenderArticles();qfUpdateButtons();
+          const nextList=body.querySelector('.qf-law-list');if(nextList)nextList.scrollTop=scrollTop;
+          const nextSearch=body.querySelector('#qfArticleSearch');nextSearch?.focus();
+        }));
+        body.querySelectorAll('[data-qf-remove]').forEach(button=>button.addEventListener('click',()=>{
+          const scrollTop=body.querySelector('.qf-law-list')?.scrollTop||0;
+          draft.codes=draft.codes.filter(code=>code!==button.dataset.qfRemove);persist();qfRenderArticles();qfUpdateButtons();
+          const nextList=body.querySelector('.qf-law-list');if(nextList)nextList.scrollTop=scrollTop;
+        }));
+      }
+      function qfRenderCitizen(){
+        body.innerHTML=qfStepHeader('Данные гражданина','Заполните сведения о лице, для которого оформляется штрафной бланк.')+
+          `<div class="qf-fields">
+            <div class="qf-field-wrap full"><label class="qf-label" for="qfCitizen">Имя и фамилия обвиняемого</label><input class="qf-field" id="qfCitizen" autocomplete="name" value="${escapeHtml(draft.citizen)}" placeholder="Джей Мэй"></div>
+            <div class="qf-field-wrap"><label class="qf-label" for="qfPassport">Номер паспорта</label><input class="qf-field" id="qfPassport" value="${escapeHtml(draft.passport)}" placeholder="123456"></div>
+          </div><p class="qf-hint">Номер паспорта можно оставить пустым, если он неизвестен.</p>`;
+        body.querySelector('#qfCitizen').addEventListener('input',event=>{draft.citizen=event.target.value;persist();qfUpdateButtons();});
+        body.querySelector('#qfPassport').addEventListener('input',event=>{draft.passport=event.target.value;persist();});
+      }
+      function qfRenderOfficer(){
+        const limits=qfLimits();
+        const departments=[...departmentSelect.options].map(option=>option.value);
+        if(!departments.includes(draft.department))draft.department=departmentSelect.value;
+        const warningMessages=[];
+        if(limits.unknownFine)warningMessages.push('Для одной или нескольких статей верхний предел штрафа не указан. Ползунок использует общий предел Свода — $750.');
+        if(limits.notes.length)warningMessages.push(...limits.notes.slice(0,3));
+        const fineSliderMax=limits.unknownFine?750:limits.fine;
+        const fineValue=Math.min(fineSliderMax,Math.max(0,Math.floor(Number(draft.fine)||0)));
+        const termValue=Math.min(limits.term,Math.max(0,Math.floor(Number(draft.term)||0)));
+        draft.fine=fineValue;draft.term=termValue;persist();
+        body.innerHTML=qfStepHeader('Данные сотрудника и наказание','Укажите сотрудника и подразделение. Размер штрафа и срок назначаются ползунками — вводить числа вручную не нужно.')+
+          `<div class="qf-fields">
+            <div class="qf-field-wrap"><label class="qf-label" for="qfOfficer">Имя и фамилия сотрудника</label><input class="qf-field" id="qfOfficer" value="${escapeHtml(draft.officer)}" placeholder="Виктор Барри"></div>
+            <div class="qf-field-wrap"><label class="qf-label" for="qfRank">Звание</label><input class="qf-field" id="qfRank" value="${escapeHtml(draft.rank)}" placeholder="сержант"></div>
+            <div class="qf-field-wrap full"><label class="qf-label" for="qfDepartment">Департамент</label><select class="qf-field" id="qfDepartment">${departments.map(value=>`<option value="${escapeHtml(value)}" ${value===draft.department?'selected':''}>${escapeHtml(value)}</option>`).join('')}</select></div>
+            <div class="qf-field-wrap full"><label class="qf-label" for="qfIssueDate">Дата выписки</label><input class="qf-field" id="qfIssueDate" readonly value="${escapeHtml(fmtDate(issueDateISO()))}"></div>
+          </div>
+          <div class="qf-penalty-summary"><div>Максимальный штраф<strong>${limits.unknownFine?'Общий предел $750':'$'+limits.fine}</strong></div><div>Максимальный срок<strong>${limits.term} сроков</strong></div></div>
+          ${warningMessages.length?`<div class="qf-warning">${warningMessages.map(escapeHtml).join('<br>')}</div>`:''}
+          <div class="qf-range-block">
+            <div class="qf-range-head"><label for="qfFine">Назначенный штраф</label><output class="qf-range-value" id="qfFineValue">$${fineValue}</output></div>
+            <input class="qf-range" id="qfFine" type="range" min="0" max="${fineSliderMax}" step="1" value="${fineValue}" ${fineSliderMax<=0?'disabled':''}>
+            <div class="qf-range-scale"><span>$0</span><span>$${fineSliderMax}</span></div>
+            <div class="qf-hint">${limits.unknownFine?'В одной или нескольких статьях максимум не определён; соблюдайте общий предел $750.':'Размер штрафа не превышает совокупный максимум выбранных статей.'}</div>
+          </div>
+          <div class="qf-range-block">
+            <div class="qf-range-head"><label for="qfTerm">Назначенный срок</label><output class="qf-range-value" id="qfTermValue">${termValue} ${qfTermWord(termValue)}</output></div>
+            <input class="qf-range" id="qfTerm" type="range" min="0" max="${limits.term}" step="1" value="${termValue}" ${limits.term<=0?'disabled':''}>
+            <div class="qf-range-scale"><span>0</span><span>${limits.term} ${qfTermWord(limits.term)}</span></div>
+            <div class="qf-hint">Размер срока не превышает совокупный максимум и общий предел Свода.</div>
+          </div>
+          <div class="qf-hint" style="margin-top:11px">Дата выписки и срок оплаты будут рассчитаны по тем же правилам, что и в стандартном штрафном бланке.</div>`;
+        const bind=(id,key)=>body.querySelector('#'+id).addEventListener('input',event=>{draft[key]=event.target.value;persist();});
+        bind('qfOfficer','officer');bind('qfRank','rank');
+        body.querySelector('#qfDepartment').addEventListener('change',event=>{draft.department=event.target.value;persist();});
+        body.querySelector('#qfFine').addEventListener('input',event=>{
+          const value=Math.min(fineSliderMax,Math.max(0,Math.round(Number(event.target.value)||0)));
+          draft.fine=value;body.querySelector('#qfFineValue').textContent='$'+value;persist();
+        });
+        body.querySelector('#qfTerm').addEventListener('input',event=>{
+          const value=Math.min(limits.term,Math.max(0,Math.round(Number(event.target.value)||0)));
+          draft.term=value;body.querySelector('#qfTermValue').textContent=value+' '+qfTermWord(value);persist();
+        });
+      }
+      function qfApplyToStandardForm(){
+        const chosen=qfSelectedLaws();
+        const limits=qfLimits();
+        selected.clear();chosen.forEach(law=>selected.add(law.code));
+        render();renderSelected();calc();
+        document.getElementById('citizenName').value=draft.citizen.trim();
+        document.getElementById('passport').value=draft.passport.trim();
+        document.getElementById('officerName').value=draft.officer.trim();
+        document.getElementById('rank').value=draft.rank.trim()||'сержант';
+        departmentSelect.value=draft.department;
+        syncIssueDate();
+        document.getElementById('articlesInput').value=chosen.map(articleLabel).join(', ');
+        const fineValue=Math.max(0,Math.floor(Number(draft.fine)||0));
+        const termValue=Math.min(limits.term,Math.max(0,Math.floor(Number(draft.term)||0)));
+        const fineSliderMax=limits.unknownFine?750:limits.fine;
+        const appliedFine=Math.min(fineSliderMax,fineValue);
+        document.getElementById('fineInput').value=String(appliedFine);
+        document.getElementById('termInput').value=String(termValue);
+        fineRange.max=String(fineSliderMax);fineRange.value=String(appliedFine);
+        fineRange.disabled=fineSliderMax<=0;
+        termRange.max=String(limits.term);termRange.value=String(termValue);termRange.disabled=limits.term<=0;
+        fineRangeValue.textContent='$'+appliedFine;
+        termRangeValue.textContent=String(termValue);
+        fineRangeMax.textContent='$'+fineSliderMax;termRangeMax.textContent=String(limits.term);
+        updatePreview();
+      }
+      function qfRenderResult(){
+        qfApplyToStandardForm();
+        const exactText=buildText();
+        body.innerHTML=qfStepHeader('Бланк готов','Ниже показан документ, сформированный действующим шаблоном сайта. При изменении пользовательского шаблона этот же шаблон применяется и здесь.')+
+          `<p class="qf-template-note">Используется текущий сохранённый шаблон штрафного бланка. Результат совпадает с текстом в обычном разделе «Помощник штрафного бланка».</p>
+          <div class="qf-document" id="qfDocumentPreview">${escapeHtml(exactText)}</div>
+          <div class="qf-result-actions"><button type="button" class="btn" id="qfCopy">Копировать бланк</button><button type="button" class="btn secondary" id="qfSaveCase">В мои дела</button></div>`;
+        body.querySelector('#qfCopy').addEventListener('click',async()=>{
+          // Берём тот же buildText(), который обслуживает обычный предпросмотр, копирование и печать.
+          const ok=await copyTextValue(buildText());
+          const button=body.querySelector('#qfCopy');
+          button.textContent=ok?'Скопировано':'Не удалось скопировать';
+          setTimeout(()=>{if(button.isConnected)button.textContent='Копировать бланк';},1400);
+        });
+        body.querySelector('#qfSaveCase').addEventListener('click',()=>{
+          if(!document.getElementById('citizenName').value.trim()||!document.getElementById('articlesInput').value.trim())return;
+          const before=savedCases.length;
+          addCurrentCase();
+          if(savedCases.length>before){const button=body.querySelector('#qfSaveCase');button.textContent='Сохранено в «Мои дела»';button.disabled=true;}
+        });
+      }
+      function qfUpdateProgress(){
+        const percent=Math.round(draft.step/4*100);
+        progressRing.style.setProperty('--qf-progress',percent+'%');
+        progressPercent.textContent=percent+'%';
+        stepsHost.querySelectorAll('[data-step]').forEach(item=>{
+          const step=Number(item.dataset.step);
+          item.classList.toggle('active',step===draft.step);
+          item.classList.toggle('done',step<draft.step);
+        });
+        backButton.disabled=draft.step===1;
+        nextButton.hidden=false;
+        restartButton.hidden=false;
+        nextButton.textContent=draft.step===3?'Сформировать бланк':draft.step===4?'Закрыть мастер':'Продолжить';
+        qfUpdateButtons();
+      }
+      function qfUpdateButtons(){
+        if(draft.step===1)nextButton.disabled=!draft.codes.length;
+        else if(draft.step===2)nextButton.disabled=!String(draft.citizen||'').trim();
+        else nextButton.disabled=false;
+      }
+      function qfRender(){
+        qfUpdateProgress();
+        if(draft.step===1){if(draft.view==='articles'&&draft.category)qfRenderArticles();else qfRenderCategories();}
+        else if(draft.step===2)qfRenderCitizen();
+        else if(draft.step===3)qfRenderOfficer();
+        else qfRenderResult();
+        qfUpdateProgress();
+      }
+      function open(){
+        if(isOpen)return;
+        isOpen=true;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+        draft.codes=draft.codes.filter(code=>laws.some(law=>law.code===code));
+        if(!draft.department||!Array.from(departmentSelect.options).some(option=>option.value===draft.department))draft.department=departmentSelect.value;
+        if(draft.view==='articles'&&draft.category!=='__favorites__'&&!laws.some(law=>law.category===draft.category)){draft.view='categories';draft.category='';}
+        persist();qfRender();
+        const focusTarget=body.querySelector('input,button,select');focusTarget?.focus();
+      }
+      function close(){
+        if(!isOpen)return;
+        isOpen=false;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';persist();
+      }
+      function restart(){
+        if(!confirm('Начать заполнение заново? Выбранные статьи и введённые в мастере данные будут очищены.'))return;
+        draft={step:1,view:'categories',category:'',search:'',codes:[],citizen:'',passport:'',officer:'',department:departmentSelect.value,rank:'сержант',fine:0,term:0};
+        persist();qfRender();
+      }
+      function next(){
+        if(draft.step===1){if(!draft.codes.length)return;draft.step=2;}
+        else if(draft.step===2){draft.citizen=String(draft.citizen||'').trim();if(!draft.citizen){showToast('Укажите имя и фамилию гражданина.');return;}draft.step=3;}
+        else if(draft.step===3){
+          const limits=qfLimits();
+          const fineSliderMax=limits.unknownFine?750:limits.fine;
+          draft.fine=Math.min(fineSliderMax,Math.max(0,Math.floor(Number(draft.fine)||0)));
+          draft.term=Math.min(limits.term,Math.max(0,Math.floor(Number(draft.term)||0)));
+          draft.step=4;
+        }else if(draft.step===4){close();return;}
+        persist();qfRender();
+      }
+      function back(){
+        if(draft.step===1){if(draft.view==='articles'){draft.view='categories';draft.category='';draft.search='';persist();qfRender();}return;}
+        draft.step=Math.max(1,draft.step-1);persist();qfRender();
+      }
+      openButton.addEventListener('click',open);
+      closeButton.addEventListener('click',close);
+      backButton.addEventListener('click',back);
+      nextButton.addEventListener('click',next);
+      restartButton.addEventListener('click',restart);
+      modal.addEventListener('click',event=>{if(event.target===modal)close();});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'&&isOpen)close();});
+      // Draft can be resumed after reload; changes to the law book are reconciled on open.
+      persist();
+    })();
+
+    syncIssueDate(); render();renderSelected();calc();updatePreview();renderCases();initDevlog();
+    document.querySelectorAll('.topnav a').forEach(link=>link.addEventListener('click',()=>{
+      document.querySelectorAll('.topnav a').forEach(item=>item.classList.toggle('active',item===link));
+      if(link.getAttribute('href')==='#laws'&&showFavoritesOnly){showFavoritesOnly=false;render();}
+    }));
+
+    /* ===== АНИМАЦИИ И ПАРАЛЛАКС ===== */
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* фон с параллаксом: мышь + прокрутка */
+    (function initParallax(){
+      if(reduceMotion) return;
+      const bg=document.querySelector('.parallax-bg');
+      if(!bg) return;
+      const layers=[...bg.querySelectorAll('.parallax-layer')].map(el=>({el,depth:Number(el.dataset.depth)||20}));
+      let mx=0,my=0,tx=0,ty=0,scrollY=0,raf=0;
+      function frame(){
+        mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+        layers.forEach(l=>{
+          const px=mx*l.depth, py=my*l.depth*.6 - scrollY*(l.depth/140);
+          l.el.style.transform='translate3d('+px.toFixed(2)+'px,'+py.toFixed(2)+'px,0)';
+        });
+        raf=0;
+        if(Math.abs(tx-mx)>.001||Math.abs(ty-my)>.001) raf=requestAnimationFrame(frame);
+      }
+      function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+      window.addEventListener('mousemove',e=>{
+        tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; kick();
+      },{passive:true});
+      window.addEventListener('scroll',()=>{ scrollY=window.scrollY||document.documentElement.scrollTop; kick(); },{passive:true});
+      kick();
+    })();
+
+    /* плавное появление блоков при прокрутке */
+    (function initReveal(){
+      const targets=document.querySelectorAll('#laws .page-heading,#laws .search-row,#laws .law-toolbar,#laws .category-legend,.feature-card,#form');
+      if(reduceMotion || !('IntersectionObserver' in window)){ targets.forEach(el=>el.classList.add('in')); return; }
+      targets.forEach(el=>el.classList.add('reveal'));
+      const io=new IntersectionObserver(entries=>{
+        entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      targets.forEach(el=>io.observe(el));
+    })();
+
+    /* ripple-эффект на всех кнопках */
+    (function initRipple(){
+      document.addEventListener('pointerdown',e=>{
+        const btn=e.target.closest('.btn,.topbar-button,.delete-law');
+        if(!btn || reduceMotion) return;
+        const r=btn.getBoundingClientRect();
+        btn.style.setProperty('--rx',((e.clientX-r.left)/r.width*100)+'%');
+        btn.style.setProperty('--ry',((e.clientY-r.top)/r.height*100)+'%');
+        btn.classList.remove('rippling'); void btn.offsetWidth; btn.classList.add('rippling');
+      },{passive:true});
+    })();
+
+    /* анимация чисел в метриках калькулятора: цель считается по selected, а не читается из текста */
+    (function initCounters(){
+      const fineEl=document.getElementById('maxFine');
+      const termEl=document.getElementById('maxTerm');
+      if(!fineEl || !termEl) return;
+      const st={fine:{cur:0,tween:null},term:{cur:0,tween:null}};
+      let pending=null;
+      function runTween(s,el,to,suffix){
+        if(s.tween) cancelAnimationFrame(s.tween);
+        const from=s.cur;
+        if(from===to){ el.textContent=to+suffix; return; }
+        const dur=Math.min(650,180+Math.abs(to-from)*9); const t0=performance.now();
+        function step(t){
+          const p=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-p,3);
+          const v=Math.round(from+(to-from)*e);
+          el.textContent=v+suffix; s.cur=v;
+          if(p<1) s.tween=requestAnimationFrame(step); else s.tween=null;
+        }
+        s.tween=requestAnimationFrame(step);
+      }
+      function applyTargets(fineNum,fineSuffix,termNum){
+        if(reduceMotion){
+          fineEl.textContent=fineNum+fineSuffix; st.fine.cur=fineNum;
+          termEl.textContent=String(termNum); st.term.cur=termNum;
+          return;
+        }
+        fineEl.classList.remove('tick'); void fineEl.offsetWidth; fineEl.classList.add('tick');
+        termEl.classList.remove('tick'); void termEl.offsetWidth; termEl.classList.add('tick');
+        runTween(st.fine,fineEl,fineNum,fineSuffix);
+        runTween(st.term,termEl,termNum,'');
+      }
+      window.__calcMetrics=function(){
+        const items=laws.filter(l=>selected.has(l.code));
+        let fine=0, term=0, unknownFine=false;
+        items.forEach(l=>{ if(l.fineMax===null) unknownFine=true; else fine+=l.fineMax; term+=l.termMax||0; });
+        const cappedFine=Math.min(fine,750), cappedTerm=Math.min(term,60);
+        const suffix = unknownFine ? (fine?'$*':'') : '$';
+        const fineNum = (!unknownFine && !fine) ? 0 : cappedFine;
+        applyTargets(fineNum,suffix,cappedTerm);
+      };
+      const origCalc=window.calc;
+      window.calc=function(){
+        origCalc.apply(this,arguments);
+        if(pending) cancelAnimationFrame(pending);
+        pending=requestAnimationFrame(()=>{ pending=null; window.__calcMetrics(); });
+      };
+    })();
+
+    /* лёгкая вибрация при попытке сохранить некорректный свод */
+    (function initShake(){
+      const modal=document.querySelector('.editor-modal');
+      if(!modal) return;
+      const origAlert=window.alert;
+      window.alert=function(msg){
+        modal.classList.remove('shake'); void modal.offsetWidth; modal.classList.add('shake');
+        return origAlert.apply(window,arguments);
+      };
+      setTimeout(()=>{ modal.classList.remove('shake'); },600);
+    })();
+
+    /* мягкая подсветка только что ВЫБРАННОЙ статьи (при снятии — мгновенно, без вспышки) */
+    (function initArticlePulse(){
+      const listEl=document.getElementById('articleList');
+      if(!listEl || reduceMotion) return;
+      let pendingEl=null;
+      // клик ловим на capture, чтобы прочитать состояние selected ДО перерисовки от toggle()
+      listEl.addEventListener('click',e=>{
+        const art=e.target.closest('.article');
+        if(!art){ pendingEl=null; return; }
+        const wasSelected=art.classList.contains('selected');
+        // запоминаем сам узел (уникален), а не его номер
+        pendingEl = wasSelected ? null : art;
+      },true);
+      new MutationObserver(()=>{
+        const el=pendingEl; pendingEl=null;
+        if(!el || !el.isConnected) return;
+        el.classList.remove('just-toggled'); void el.offsetWidth; el.classList.add('just-toggled');
+        setTimeout(()=>el.classList.remove('just-toggled'),800);
+      }).observe(listEl,{childList:true,subtree:false});
+    })();
+
+    /* всплывающие подсказки вместо нативных alert для мягких действий */
+    function showToast(text){
+      if(reduceMotion){ return; }
+      let t=document.querySelector('.toast');
+      if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
+      t.textContent=text; t.classList.add('show');
+      clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2200);
+    }
+
+    /* Отрисовка и сворачивание немодального окна Девлога */
+    function initDevlog(){
+      const panel=document.getElementById('devlogPanel');
+      const entriesHost=document.getElementById('devlogEntries');
+      const toggle=document.getElementById('devlogToggle');
+      if(!panel||!entriesHost||!toggle)return;
+
+      if(!Array.isArray(DEVLOG_UPDATES)||DEVLOG_UPDATES.length===0){
+        const empty=document.createElement('p');
+        empty.className='devlog-empty';
+        empty.textContent='Пока обновлений нет.';
+        entriesHost.appendChild(empty);
+      }else{
+        const groups=new Map();
+        DEVLOG_UPDATES.forEach(update=>{
+          const date=String(update.date||'Без даты');
+          if(!groups.has(date))groups.set(date,[]);
+          groups.get(date).push(update);
+        });
+        groups.forEach((updates,date)=>{
+          const day=document.createElement('section');
+          day.className='devlog-day';
+          const dateLabel=document.createElement('h3');
+          dateLabel.className='devlog-date';
+          dateLabel.textContent=date;
+          day.appendChild(dateLabel);
+          updates.forEach(update=>{
+            const item=document.createElement('article');
+            item.className='devlog-entry';
+            const title=document.createElement('h3');
+            title.textContent=String(update.title||'Обновление');
+            const description=document.createElement('p');
+            description.textContent=String(update.description||'');
+            item.append(title,description);
+            day.appendChild(item);
+          });
+          entriesHost.appendChild(day);
+        });
+      }
+
+      const storageKey='departmenthelper_devlog_collapsed_v1';
+      let collapsed=false;
+      try{collapsed=localStorage.getItem(storageKey)==='1';}catch(error){}
+      const setCollapsed=value=>{
+        collapsed=Boolean(value);
+        panel.classList.toggle('collapsed',collapsed);
+        toggle.textContent=collapsed?'+':'−';
+        toggle.setAttribute('aria-expanded',collapsed?'false':'true');
+        toggle.setAttribute('aria-label',collapsed?'Развернуть девлог':'Свернуть девлог');
+        toggle.title=collapsed?'Развернуть':'Свернуть';
+        try{localStorage.setItem(storageKey,collapsed?'1':'0');}catch(error){}
+      };
+      toggle.addEventListener('click',()=>setCollapsed(!collapsed));
+      setCollapsed(collapsed);
+    }
+
+    /* подсветка активного пункта бокового навигатора при прокрутке */
+    (function initScrollSpy(){
+      const nav=document.getElementById('sectionNav');
+      if(!nav || !('IntersectionObserver' in window)) return;
+      const items=[...nav.querySelectorAll('.section-nav-item')];
+      if(!items.length) return;
+      const groups=items.map(i=>document.getElementById(i.dataset.groupId)).filter(Boolean);
+      const spy=new IntersectionObserver(entries=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            items.forEach(it=>it.classList.toggle('active',it.dataset.groupId===en.target.id));
+          }
+        });
+      },{rootMargin:'-82px 0px -60% 0px',threshold:0});
+      groups.forEach(g=>spy.observe(g));
+    })();
+  </script>
 </body>
 </html>
