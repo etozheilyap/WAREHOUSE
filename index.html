@@ -707,6 +707,7 @@
     /* ===== РЕЖИМ «ОДИН ЭКРАН»: единая рабочая панель ===== */
     body.one-screen-mode{height:100vh!important;height:100dvh!important;overflow:hidden!important}
     body.one-screen-mode .topbar{z-index:100!important}
+    body.one-screen-mode .content-column .reveal{opacity:1!important;transform:none!important;}
     body.one-screen-mode .page-layout.wrap{
       display:block!important;width:min(1800px,100%)!important;max-width:none!important;
       height:calc(100vh - 62px)!important;height:calc(100dvh - 62px)!important;
@@ -1365,11 +1366,15 @@
     try{oneScreenMode=localStorage.getItem(ONE_SCREEN_STORAGE_KEY)==='1';}catch(error){}
     function applyOneScreenMode(){
       const desktop=window.matchMedia('(min-width: 1051px)').matches;
-      document.body.classList.toggle('one-screen-mode',oneScreenMode&&desktop);
+      const active=oneScreenMode&&desktop;
+      document.body.classList.toggle('one-screen-mode',active);
       if(toggleOneScreenBtn){
-        toggleOneScreenBtn.textContent=oneScreenMode?'Обычная страница':'На одном экране';
-        toggleOneScreenBtn.setAttribute('aria-pressed',oneScreenMode?'true':'false');
-        toggleOneScreenBtn.title=oneScreenMode?'Вернуться к обычной прокручиваемой странице':'Разместить все рабочие разделы на одном экране';
+        toggleOneScreenBtn.textContent=active?'Обычная страница':'На одном экране';
+        toggleOneScreenBtn.setAttribute('aria-pressed',active?'true':'false');
+        toggleOneScreenBtn.disabled=!desktop;
+        toggleOneScreenBtn.title=desktop
+          ?(active?'Вернуться к обычной прокручиваемой странице':'Разместить все рабочие разделы на одном экране')
+          :'Режим одного экрана доступен на широком экране';
       }
     }
     toggleOneScreenBtn?.addEventListener('click',()=>{
