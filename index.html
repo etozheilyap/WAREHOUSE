@@ -931,6 +931,101 @@ input[type=checkbox],input[type=radio]{accent-color:#a51e25!important}
     .snow-dusted{overflow:visible}
     @media(max-width:760px){.sidebar{padding:10px;border-radius:10px}.section-nav-item{padding:8px 9px}.topbar-button,.btn{min-height:36px}}
     @media(prefers-reduced-motion:reduce){.topbar-button,.btn,.delete-law,.section-nav-item,.article{transition:none!important}}
+  
+    /* ===== CONTRAST PASS: глубокий чёрный + насыщенный кроваво-красный ===== */
+    :root{
+      --paper:#030304;--paper-2:#070708;--paper-3:#0d0d0f;
+      --ink:#f4f4f5;--muted:#b0b0b5;--line:#303035;
+      --accent:#d21f2b;--accent-2:#a91420;--accent-3:#710d16;
+      --shadow:rgba(0,0,0,.82);
+      --soft-raised:inset 1px 1px 0 rgba(255,255,255,.055),10px 10px 22px rgba(0,0,0,.78),-5px -5px 14px rgba(255,255,255,.012);
+      --soft-inset:inset 4px 4px 10px rgba(0,0,0,.82),inset -2px -2px 6px rgba(255,255,255,.018);
+    }
+    body{
+      color:#f0f0f2!important;
+      background:radial-gradient(ellipse at 50% 0%,rgba(75,9,15,.13),transparent 42%),linear-gradient(180deg,#050506 0%,#020203 58%,#050506 100%)!important;
+    }
+    .topbar{background:rgba(2,2,3,.985)!important;border-bottom-color:#333338!important}
+    .topbar-button{background:linear-gradient(145deg,#141416,#070708)!important;color:#ededf0!important;border-color:#39393f!important}
+    .topnav a{color:#aaaab0!important}
+    .topnav a:hover,.topnav a.active{color:#fff!important}
+    .topnav a.active:after{background:#d21f2b!important}
+    .page-title{color:#d21f2b!important;text-shadow:0 3px 20px rgba(210,31,43,.32)!important}
+    .page-meta,.sidebar-heading,.sidebar-note{color:#a2a2a8!important}
+    .sidebar{background:linear-gradient(145deg,#101013,#060607)!important;border:1px solid #25252a!important;box-shadow:var(--soft-raised)!important}
+    .section-nav-item,.sidebar-shortcut{color:#b4b4ba!important}
+    .section-nav-item:hover,.sidebar-shortcut:hover,.section-nav-item.active{color:#fff!important;background:linear-gradient(145deg,#1b0a0d,#090607)!important}
+    .category-legend,.law-group,.feature-card,.calc-card,.panel,.case-card,.devlog-panel,.card{
+      background:linear-gradient(145deg,#111114,#070708)!important;
+      border:1px solid #303036!important;
+      box-shadow:10px 10px 24px rgba(0,0,0,.72),-4px -4px 12px rgba(255,255,255,.012),inset 0 1px 0 rgba(255,255,255,.035)!important;
+    }
+    .category-legend{color:#e0e0e3!important}
+    .law-group-head{background:linear-gradient(145deg,#17171b,#0b0b0d)!important;color:#f0f0f2!important}
+    .law-group-head:hover{background:linear-gradient(145deg,#211014,#10090b)!important}
+    .group-number,.group-count{color:#a7a7ae!important}
+    .group-title{color:#f2f2f4!important}
+    .law-group-body{background:#050506!important}
+    .article,.law-article,.article-card{
+      background:linear-gradient(145deg,#101013,#060607)!important;
+      border:1px solid #29292f!important;
+      box-shadow:5px 5px 12px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.025)!important;
+    }
+    .article:hover,.law-article:hover,.article-card:hover{background:linear-gradient(145deg,#171014,#090708)!important;border-color:#5a252b!important}
+    .article.selected,.law-article.selected,.article-card.selected{
+      background:linear-gradient(145deg,#1a0b0e,#0b0708)!important;
+      border-color:#c51b28!important;
+      box-shadow:inset 4px 0 0 #d21f2b,0 0 0 1px rgba(210,31,43,.13),5px 5px 12px rgba(0,0,0,.55)!important;
+    }
+    .code,.legend-code.felony{color:#ff4652!important}
+    .article-title,.article-penalty,.case-person,.case-penalty{color:#f3f3f5!important}
+    .article-text,.case-details{color:#c6c6cc!important}
+    .badge{background:#09090b!important;border-color:#45454c!important;color:#c3c3ca!important}
+    #lawSearch,.control,.field,.fine-template-input,select,input,textarea{
+      color:#f3f3f5!important;background:linear-gradient(145deg,#050506,#101013)!important;
+      border:1px solid #3b3b42!important;box-shadow:var(--soft-inset)!important;
+    }
+    #lawSearch::placeholder,input::placeholder,textarea::placeholder{color:#8f8f98!important}
+    #lawSearch:focus,.control:focus,.field:focus,.fine-template-input:focus,input:focus,select:focus,textarea:focus{
+      border-color:#d21f2b!important;box-shadow:var(--soft-inset),0 0 0 2px rgba(210,31,43,.2)!important;
+    }
+    .text-action{color:#f0f0f2!important;border-color:#a51b26!important}
+    .text-action:hover{color:#fff!important;border-color:#f13a45!important}
+    .metric,.range-row,.selected-box,.mini,.cap,.notice{
+      background:linear-gradient(145deg,#101013,#050506)!important;
+      border:1px solid #303036!important;box-shadow:var(--soft-inset)!important;
+    }
+    .metric .n,.range-head strong,.mini b{color:#ff3b48!important}
+    .metric small,.range-head span,.range-scale,.calc-note,.subtle{color:#b0b0b7!important}
+    .cap{border-left:3px solid #c51b28!important;color:#dedee2!important}
+    .notice{border-left:3px solid #d21f2b!important;color:#e3c4c6!important}
+    .chip{color:#ff8b92!important;border-color:rgba(210,31,43,.62)!important;background:linear-gradient(145deg,#210b0f,#0d0709)!important}
+    .chip:hover{background:linear-gradient(145deg,#351016,#16090c)!important}
+    .btn,.button,.action-button{
+      color:#fff!important;border:1px solid #ed303c!important;
+      background:linear-gradient(145deg,#c51b28,#760d16)!important;
+      box-shadow:6px 6px 14px rgba(0,0,0,.68),-3px -3px 9px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.16)!important;
+    }
+    .btn:hover,.button:hover,.action-button:hover{filter:brightness(1.16)!important}
+    .btn.secondary{color:#f0dfe1!important;border-color:#713039!important;background:linear-gradient(145deg,#171013,#090708)!important}
+    .range{accent-color:#e12633!important}
+    input[type=checkbox],input[type=radio]{accent-color:#d21f2b!important}
+    .preview{background:linear-gradient(145deg,#0d0d10,#040405)!important;border:1px solid #4a242a!important;box-shadow:var(--soft-inset),0 10px 24px rgba(0,0,0,.55)!important}
+    .preview h3,.preview-body{color:#f0f0f2!important}
+    .modal-backdrop{background:rgba(0,0,0,.9)!important}
+    .editor-modal,.quick-fill-modal,.quick-fill-dialog,.modal{background:linear-gradient(145deg,#111013,#050506)!important;border-color:#6b2028!important}
+    .editor-head,.editor-actions,.editor-footnote,.quick-fill-head,.quick-fill-progress-area{background:#0b0b0d!important;border-color:#303036!important}
+    .editor-head h2{color:#fff!important}
+    .editor-head p,.editor-footnote{color:#b0b0b7!important}
+    .law-edit,.editor-empty{background:linear-gradient(145deg,#0e0e11,#050506)!important;border-color:#35353b!important}
+    .footer{color:#9a9aa1!important}
+    .footer strong{color:#e12a36!important}
+    .devlog-panel{background:linear-gradient(145deg,#101013,#050506)!important}
+    .devlog-heading h2,.devlog-entry h3{color:#f0f0f2!important}
+    .devlog-entry p,.devlog-date{color:#b8b8bf!important}
+    .toast{background:linear-gradient(145deg,#1b0b0f,#080607)!important;color:#fff!important;border-color:#6b2028!important}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
   </style>
 </head>
 <body>
